@@ -153,7 +153,7 @@ object ObservedSupport {
         Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Samsungブラウザで開く」が残る"),
         Feature.DARK_SCHEME to Observation(Outcome.IGNORED, "ツールバー色そのものが反映されない"),
         Feature.SECONDARY_TOOLBAR to Observation(Outcome.WORKS),
-        Feature.CONTENT_ACTION to Observation(Outcome.UNTESTED, "adb での長押しではメニューが出なかった"),
+        Feature.CONTENT_ACTION to Observation(Outcome.IGNORED, "メニューに出ない"),
         Feature.BOTTOM_SHEET to Observation(Outcome.WORKS),
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
