@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.remember
 
 class MainActivity : ComponentActivity() {
 
@@ -29,6 +30,17 @@ class MainActivity : ComponentActivity() {
                             options = viewModel.options,
                             onOptionsChange = { viewModel.options = it },
                             onLaunch = { viewModel.launch(this, viewModel.options) },
+                            onBack = { viewModel.screen = Screen.MAIN },
+                        )
+                    }
+                    Screen.SUPPORT -> {
+                        BackHandler { viewModel.screen = Screen.MAIN }
+                        val browser = viewModel.browsers.find { it.packageName == viewModel.selectedBrowser }
+                        SupportScreen(
+                            browser = browser,
+                            capabilities = remember(browser) { viewModel.capabilities() },
+                            observed = ObservedSupport.of(browser?.packageName),
+                            onTry = { viewModel.launch(this, it) },
                             onBack = { viewModel.screen = Screen.MAIN },
                         )
                     }

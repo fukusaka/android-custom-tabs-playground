@@ -1,0 +1,111 @@
+package com.example.customtabs
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun SupportScreen(
+    browser: Browser?,
+    capabilities: List<Capability>,
+    observed: Map<Feature, Observation>?,
+    onTry: (CustomTabOptions) -> Unit,
+    onBack: () -> Unit,
+) {
+    Scaffold(
+        bottomBar = {
+            OutlinedButton(
+                onClick = onBack,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+            ) { Text("戻る") }
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("対応状況", style = MaterialTheme.typography.headlineSmall)
+            Text(browser?.let { "${it.label}（${it.packageName}）" } ?: "ブラウザが選ばれていません")
+
+            Heading("ブラウザに問い合わせた結果")
+            Text(
+                "ブラウザが CustomTabsService に宣言している機能です。宣言がなくても動く機能や、宣言があっても一部しか動かない機能があります。",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            capabilities.forEach { capability ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Mark(if (capability.supported) Outcome.WORKS else Outcome.IGNORED)
+                    Column {
+                        Text(capability.label)
+                        Text(capability.api, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+
+            Heading("このサンプルで確かめた結果")
+            Text(
+                if (observed == null) {
+                    "このブラウザはまだ確かめていません。「試す」で開いて、反映されるかを見てください。"
+                } else {
+                    "問い合わせでは分からない機能を、実際に開いて確かめた結果です。ブラウザのバージョンによって変わることがあります。"
+                },
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Feature.entries.forEach { feature ->
+                val observation = observed?.get(feature) ?: Observation(Outcome.UNTESTED)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Mark(observation.outcome)
+                    Column(Modifier.weight(1f)) {
+                        Text(feature.label)
+                        if (observation.note.isNotEmpty()) {
+                            Text(observation.note, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    TextButton(onClick = { onTry(feature.tryOptions) }) { Text("試す") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Mark(outcome: Outcome) {
+    Text(
+        outcome.label,
+        modifier = Modifier.width(56.dp),
+        style = MaterialTheme.typography.titleMedium,
+        color = when (outcome) {
+            Outcome.WORKS -> MaterialTheme.colorScheme.primary
+            Outcome.IGNORED -> MaterialTheme.colorScheme.error
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        },
+    )
+}
+
+@Composable
+private fun Heading(text: String) {
+    HorizontalDivider(Modifier.padding(top = 8.dp))
+    Text(text, style = MaterialTheme.typography.titleMedium)
+}

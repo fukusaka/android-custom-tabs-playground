@@ -74,6 +74,14 @@ fun MainScreen(
                 )
             }
 
+            OutlinedButton(
+                onClick = { viewModel.screen = Screen.SUPPORT },
+                enabled = viewModel.selectedBrowser != null,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("このブラウザの対応状況")
+            }
+
             OutlinedTextField(
                 value = viewModel.url,
                 onValueChange = { viewModel.url = it },

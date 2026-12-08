@@ -11,7 +11,7 @@ import androidx.lifecycle.SavedStateHandle
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
-enum class Screen { MAIN, OPTIONS }
+enum class Screen { MAIN, OPTIONS, SUPPORT }
 
 // 画面回転でサービス接続と編集中の設定が失われないよう ViewModel に持たせる。
 // 「アクティビティを保持しない」やプロセス終了では ViewModel も破棄されるため、選択内容は SavedStateHandle にも残す
@@ -49,6 +49,9 @@ class MainViewModel(
         selectedBrowser = packageName
         connector.connect(packageName)
     }
+
+    fun capabilities(): List<Capability> =
+        selectedBrowser?.let { BrowserCapabilities.query(getApplication(), it) }.orEmpty()
 
     fun prefetch() = connector.mayLaunchUrl(url.toUri())
 
