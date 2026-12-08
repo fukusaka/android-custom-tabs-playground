@@ -205,6 +205,9 @@ Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーは、初回起動�
 - **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
 - **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
 - **Chrome は Custom Tab のツールバーで、閉じるボタンの右に最小化ボタン（∨、「タブを最小化」）を表示する。** 押すとタブが PiP（小窓）になります。
+  - アプリから消す API はありません。androidx.browser 1.10.0 にも、Chrome が読む Intent extra にも、最小化に関するものは見当たりませんでした。
+  - 下部シート・サイドシートで開いたときは表示されません。
+  - Edge も同じ位置に最小化ボタンを表示します。
 
 ## 参考
 
