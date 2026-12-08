@@ -109,7 +109,7 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | `setEphemeralBrowsingEnabled(true)` | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
 | `setShareIdentityEnabled` / `setInstantAppsEnabled` / `setSendToExternalDefaultHandlerEnabled` / `setInitialNavigationAllowedToLeaveBrowser` / `setTranslateLocale` / `setNetwork` | 指定しても問題なく開くが、見た目での違いは確認できていない |
 
-ブラウザ選択は、実機（Pixel 10a）で Chrome と Firefox Focus を切り替えて確認しました。選んだブラウザに接続し直し、そのブラウザの Custom Tab で開きます。Firefox Focus でも「カスタマイズ」のツールバー色・タイトル・閉じるアイコン・アクションボタン・共有ボタンは反映され、`onNavigationEvent` も届きますが、`setCloseButtonPosition(END)` を指定しても閉じるボタンは左端のままでした。
+ブラウザ選択は、実機（Pixel 10a）で Chrome と Firefox Focus を切り替えて確認しました。選んだブラウザに接続し直し、そのブラウザの Custom Tab で開きます。
 
 ## Firefox での確認結果
 
@@ -128,12 +128,29 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
 | `CustomTabsCallback.onNavigationEvent` | 届かない（接続とセッション作成はできる） |
 
+## Firefox Focus での確認結果
+
+Pixel 10a の Firefox Focus で、プリセットごとに確認した結果です。端末は開発者オプションの「アクティビティを保持しない」が ON の状態です。
+
+| 機能 | 結果 |
+|---|---|
+| ツールバー色・タイトル・閉じるアイコン・共有ボタン | 反映される |
+| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
+| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
+| `setBookmarksButtonEnabled` / `setDownloadButtonEnabled` | Focus のメニューにはもともとブックマーク・ダウンロードがない |
+| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
+| `setSecondaryToolbarViews` | 表示されない |
+| 下部シート・サイドシート | 横向き（約 914dp）でも Partial にならず全画面で開く |
+| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない（Focus はもともと履歴を残さない） |
+| `CustomTabsCallback.onNavigationEvent` | 未確認（「アクティビティを保持しない」によって Custom Tab を開いた時点で ViewModel ごと接続が切れるため） |
+
 ## 実装上の注意
 
 - **PendingIntent は `FLAG_MUTABLE` にする。** ブラウザが表示中の URL（下部ツールバーでは押された View の ID も）を Intent に詰めて送るため、IMMUTABLE だと受け取れません。
 - **ブラウザから届く情報の入れ場所は操作ごとに違う。** アクションボタン・メニュー項目・下部ツールバーは Intent の data に表示中の URL が入ります。リンク長押しメニューは `EXTRA_CONTEXT_LINK_URL` / `EXTRA_CONTEXT_LINK_TEXT` に対象リンクが入り、data は空です。上スワイプには何も付きません。
 - **操作の結果を Toast で出さない。** Custom Tab の表示中はアプリがバックグラウンド扱いになり、通知許可がないと Toast が抑止されます。このサンプルではクリップボードへのコピーとイベントログで結果を示しています。
 - **下部ツールバーの背景色は RemoteViews 側でも塗る。** `setSecondaryToolbarColor` が反映されないブラウザがあり、白文字が白背景に溶けて見えなくなります。
+- **選択内容は SavedStateHandle にも保存する。** Custom Tab の表示中は呼び出し元の Activity がバックグラウンドになり、「アクティビティを保持しない」やメモリ不足で破棄されることがあります。ViewModel だけに持たせると、戻ったときに選んだブラウザや設定が初期値に戻ります。
 - **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
 - **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
 - **Chrome は Custom Tab のツールバーに最小化ボタン（∨）を表示する。** 押すとタブが PiP（小窓）になります。
