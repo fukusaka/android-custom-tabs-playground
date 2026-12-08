@@ -9,16 +9,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -40,15 +47,30 @@ fun MainScreen(
         ) {
             Text("Custom Tabs Sample", style = MaterialTheme.typography.headlineSmall)
 
-            Text("ブラウザ", style = MaterialTheme.typography.titleSmall)
-            if (viewModel.browsers.isEmpty()) {
-                Text("Custom Tabs 対応ブラウザが見つかりません", style = MaterialTheme.typography.bodySmall)
+            var showPicker by rememberSaveable { mutableStateOf(false) }
+            val selected = viewModel.browsers.find { it.packageName == viewModel.selectedBrowser }
+            OutlinedCard(
+                onClick = {
+                    viewModel.refreshBrowsers()
+                    showPicker = true
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("ブラウザ（タップして変更）", style = MaterialTheme.typography.labelMedium)
+                    Text(selected?.label ?: "Custom Tabs 対応ブラウザが見つかりません")
+                    selected?.let { Text(it.packageName, style = MaterialTheme.typography.bodySmall) }
+                }
             }
-            viewModel.browsers.forEach { browser ->
-                BrowserRow(
-                    browser = browser,
-                    selected = browser.packageName == viewModel.selectedBrowser,
-                    onClick = { viewModel.selectBrowser(browser.packageName) },
+            if (showPicker) {
+                BrowserPickerDialog(
+                    browsers = viewModel.browsers,
+                    selectedPackage = viewModel.selectedBrowser,
+                    onSelect = {
+                        viewModel.selectBrowser(it)
+                        showPicker = false
+                    },
+                    onDismiss = { showPicker = false },
                 )
             }
 
@@ -83,12 +105,40 @@ fun MainScreen(
 }
 
 @Composable
+private fun BrowserPickerDialog(
+    browsers: List<Browser>,
+    selectedPackage: String?,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("ブラウザを選択") },
+        text = {
+            Column {
+                if (browsers.isEmpty()) Text("見つかりません")
+                browsers.forEach { browser ->
+                    BrowserRow(
+                        browser = browser,
+                        selected = browser.packageName == selectedPackage,
+                        onClick = { onSelect(browser.packageName) },
+                    )
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text("閉じる") } },
+    )
+}
+
+@Composable
 private fun BrowserRow(browser: Browser, selected: Boolean, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton),
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(vertical = 8.dp),
     ) {
         RadioButton(selected = selected, onClick = null)
         Column(Modifier.padding(start = 8.dp)) {

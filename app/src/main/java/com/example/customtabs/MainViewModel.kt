@@ -15,7 +15,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val connector = CustomTabsConnector(application, EventLog::add)
 
-    val browsers: List<Browser> = BrowserFinder.findCustomTabsBrowsers(application)
+    var browsers: List<Browser> by mutableStateOf(BrowserFinder.findCustomTabsBrowsers(application))
+        private set
 
     var selectedBrowser: String? by mutableStateOf(
         BrowserFinder.defaultPackage(application) ?: browsers.firstOrNull()?.packageName,
@@ -28,6 +29,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         selectedBrowser?.let(connector::connect)
+    }
+
+    // アプリの起動中にブラウザが追加・削除されうるため
+    fun refreshBrowsers() {
+        browsers = BrowserFinder.findCustomTabsBrowsers(getApplication())
     }
 
     fun selectBrowser(packageName: String) {
