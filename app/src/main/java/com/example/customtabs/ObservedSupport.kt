@@ -1,9 +1,9 @@
 package com.example.customtabs
 
 enum class Outcome(val label: String) {
-    WORKS("○"),
-    IGNORED("×"),
-    NOT_APPLICABLE("－"),
+    WORKS("対応"),
+    IGNORED("非対応"),
+    NOT_APPLICABLE("該当なし"),
     UNTESTED("未確認"),
 }
 

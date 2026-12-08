@@ -56,7 +56,10 @@ fun SupportScreen(
             )
             capabilities.forEach { capability ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Mark(if (capability.supported) Outcome.WORKS else Outcome.IGNORED)
+                    Mark(
+                        label = if (capability.supported) "宣言あり" else "宣言なし",
+                        outcome = if (capability.supported) Outcome.WORKS else Outcome.IGNORED,
+                    )
                     Column {
                         Text(capability.label)
                         Text(capability.api, style = MaterialTheme.typography.bodySmall)
@@ -76,7 +79,7 @@ fun SupportScreen(
             Feature.entries.forEach { feature ->
                 val observation = observed?.get(feature) ?: Observation(Outcome.UNTESTED)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Mark(observation.outcome)
+                    Mark(observation.outcome.label, observation.outcome)
                     Column(Modifier.weight(1f)) {
                         Text(feature.label)
                         if (observation.note.isNotEmpty()) {
@@ -91,11 +94,11 @@ fun SupportScreen(
 }
 
 @Composable
-private fun Mark(outcome: Outcome) {
+private fun Mark(label: String, outcome: Outcome) {
     Text(
-        outcome.label,
-        modifier = Modifier.width(56.dp),
-        style = MaterialTheme.typography.titleMedium,
+        label,
+        modifier = Modifier.width(80.dp),
+        style = MaterialTheme.typography.labelLarge,
         color = when (outcome) {
             Outcome.WORKS -> MaterialTheme.colorScheme.primary
             Outcome.IGNORED -> MaterialTheme.colorScheme.error
