@@ -36,6 +36,13 @@
 | サイドシート | ブレークポイント 320dp、右側、区切り線、上の角丸、最大化ボタン |
 | 履歴を残さない | Ephemeral |
 
+### 対応状況
+
+メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
+
+- **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus 以外は「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+
 ### イベントログ
 
 メイン画面の下部に、次のものを新しい順に表示します。
@@ -51,10 +58,13 @@ app/src/main/java/com/example/customtabs/
 ├── MainActivity.kt              画面の切り替え
 ├── MainScreen.kt                ブラウザ選択、プリセット、イベントログ
 ├── OptionsScreen.kt             パラメーターを選ぶ画面
+├── SupportScreen.kt             選んだブラウザの対応状況
 ├── MainViewModel.kt             選択中のブラウザ・設定・接続を保持する（画面回転で失われないようにするため）
 ├── CustomTabOptions.kt          設定項目とプリセットの定義
 ├── CustomTabLauncher.kt         設定から CustomTabsIntent を組み立てて開く
 ├── BrowserFinder.kt             Custom Tabs 対応ブラウザの一覧と既定ブラウザ
+├── BrowserCapabilities.kt       ブラウザが宣言している対応機能の問い合わせ
+├── ObservedSupport.kt           ブラウザごとに確かめた結果
 ├── CustomTabsConnector.kt       ブラウザへの接続、warmup、セッション作成、mayLaunchUrl、ナビゲーション通知
 ├── CustomTabActionReceiver.kt   ブラウザから届く PendingIntent を受ける
 └── EventLog.kt                  画面に表示するイベントログ（プロセス単位で保持）
@@ -121,8 +131,10 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
 | `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
 | `setBookmarksButtonEnabled(false)` | メニューの「Bookmark page」は残る |
+| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in Firefox」は残る |
 | `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
 | `setSecondaryToolbarViews` | 表示されない |
+| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
 | 下部シート | Partial にならず全画面で開く |
 | サイドシート | 横向き（約 914dp）でもサイドシートにならず全画面で開く |
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
@@ -138,8 +150,10 @@ Pixel 10a の Firefox Focus で、プリセットごとに確認した結果で�
 | `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
 | `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
 | `setBookmarksButtonEnabled` / `setDownloadButtonEnabled` | Focus のメニューにはもともとブックマーク・ダウンロードがない |
+| `setOpenInBrowserButtonState(OFF)` | メニューの「Firefox Focus で開く」は残る |
 | `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
 | `setSecondaryToolbarViews` | 表示されない |
+| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
 | 下部シート・サイドシート | 横向き（約 914dp）でも Partial にならず全画面で開く |
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない（Focus はもともと履歴を残さない） |
 | `CustomTabsCallback.onNavigationEvent` | 未確認（「アクティビティを保持しない」によって Custom Tab を開いた時点で ViewModel ごと接続が切れるため） |
