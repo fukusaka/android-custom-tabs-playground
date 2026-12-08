@@ -12,15 +12,12 @@ import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.browser.customtabs.CustomTabsSession
 
 /**
- * Custom Tabs 対応ブラウザのサービスへ接続し、warmup・プリフェッチ・ナビゲーション通知を扱う。
+ * 指定したブラウザの Custom Tabs サービスへ接続し、warmup・プリフェッチ・ナビゲーション通知を扱う。
  */
 class CustomTabsConnector(
     private val context: Context,
     private val onEvent: (String) -> Unit,
 ) {
-    /** Custom Tabs に対応したブラウザがなければ null。 */
-    val browserPackage: String? = CustomTabsClient.getPackageName(context, null)
-
     var session: CustomTabsSession? = null
         private set
 
@@ -44,28 +41,25 @@ class CustomTabsConnector(
         }
     }
 
-    fun bind() {
-        if (connection != null) return
-        val pkg = browserPackage ?: run {
-            onEvent("Custom Tabs 対応ブラウザが見つかりません")
-            return
-        }
+    /** 接続中のブラウザがあれば切断してから [browserPackage] に接続し直す。 */
+    fun connect(browserPackage: String) {
+        unbind()
         val conn = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
                 client.warmup(0L)
                 session = client.newSession(callback)
-                mainHandler.post { onEvent("接続しました: $pkg") }
+                mainHandler.post { onEvent("接続しました: $browserPackage") }
             }
 
             override fun onServiceDisconnected(name: ComponentName) {
                 session = null
-                mainHandler.post { onEvent("切断されました: $pkg") }
+                mainHandler.post { onEvent("切断されました: $browserPackage") }
             }
         }
-        if (CustomTabsClient.bindCustomTabsService(context, pkg, conn)) {
+        if (CustomTabsClient.bindCustomTabsService(context, browserPackage, conn)) {
             connection = conn
         } else {
-            onEvent("bind に失敗しました: $pkg")
+            onEvent("bind に失敗しました: $browserPackage")
         }
     }
 
