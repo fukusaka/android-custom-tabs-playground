@@ -100,6 +100,81 @@ object ObservedSupport {
         Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
     )
 
+    private val EDGE = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.PARTIAL, "タイトルだけ反映。ツールバー色と閉じるアイコンは変わらない"),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.WORKS),
+        Feature.ACTION_AND_MENU to Observation(Outcome.PARTIAL, "メニュー項目は出るが、アクションボタンは出ない"),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.UNTESTED),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Chrome ブラウザーで開く」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.IGNORED, "ツールバー色そのものが反映されない"),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CONTENT_ACTION to Observation(Outcome.WORKS),
+        Feature.BOTTOM_SHEET to Observation(Outcome.WORKS),
+        Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
+        Feature.EPHEMERAL to Observation(Outcome.WORKS),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+    )
+
+    private val BRAVE = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.WORKS),
+        Feature.ACTION_AND_MENU to Observation(Outcome.WORKS),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.UNTESTED),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Chrome ブラウザで開く」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.WORKS),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CONTENT_ACTION to Observation(Outcome.WORKS),
+        Feature.BOTTOM_SHEET to Observation(Outcome.WORKS),
+        Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
+        Feature.EPHEMERAL to Observation(Outcome.WORKS),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+    )
+
+    private val VIVALDI = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.WORKS),
+        Feature.ACTION_AND_MENU to Observation(Outcome.WORKS),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.UNTESTED),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Vivaldi で開く」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.WORKS),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CONTENT_ACTION to Observation(Outcome.WORKS),
+        Feature.BOTTOM_SHEET to Observation(Outcome.WORKS),
+        Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
+        Feature.EPHEMERAL to Observation(Outcome.WORKS),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+    )
+
+    private val SAMSUNG = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.PARTIAL, "タイトルと閉じるアイコンは反映。ツールバー色は変わらない"),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.WORKS),
+        Feature.ACTION_AND_MENU to Observation(Outcome.WORKS),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.IGNORED, "「ブックマークに追加」が残る"),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Samsungブラウザで開く」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.IGNORED, "ツールバー色そのものが反映されない"),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.WORKS),
+        Feature.CONTENT_ACTION to Observation(Outcome.UNTESTED, "adb での長押しではメニューが出なかった"),
+        Feature.BOTTOM_SHEET to Observation(Outcome.WORKS),
+        Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
+        Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+    )
+
+    private val YAHOO = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.PARTIAL, "ツールバー色とタイトルは反映。閉じるアイコンは変わらない"),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.IGNORED, "左端のまま"),
+        Feature.ACTION_AND_MENU to Observation(Outcome.IGNORED, "どちらも出ない"),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.NOT_APPLICABLE, "メニューにもともとない"),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「ブラウザーで開く」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.IGNORED, "ダーク用のツールバー色が使われない"),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.IGNORED, "代わりに Y!ブラウザーの検索バーが出る"),
+        Feature.CONTENT_ACTION to Observation(Outcome.IGNORED, "メニューに出ない"),
+        Feature.BOTTOM_SHEET to Observation(Outcome.IGNORED, "全画面で開く"),
+        Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
+        Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.IGNORED, "届かない"),
+    )
+
     private class Family(val packages: Set<String>, val results: ObservedResults)
 
     // 派生版は安定版と同じエンジン・UI のため、安定版で確かめた結果を当てはめる
@@ -119,6 +194,26 @@ object ObservedSupport {
         Family(
             setOf("com.duckduckgo.mobile.android"),
             ObservedResults(Browser("com.duckduckgo.mobile.android", "DuckDuckGo"), DUCKDUCKGO),
+        ),
+        Family(
+            setOf("com.microsoft.emmx", "com.microsoft.emmx.beta"),
+            ObservedResults(Browser("com.microsoft.emmx", "Edge"), EDGE),
+        ),
+        Family(
+            setOf("com.brave.browser", "com.brave.browser_beta", "com.brave.browser_nightly"),
+            ObservedResults(Browser("com.brave.browser", "Brave"), BRAVE),
+        ),
+        Family(
+            setOf("com.vivaldi.browser"),
+            ObservedResults(Browser("com.vivaldi.browser", "Vivaldi"), VIVALDI),
+        ),
+        Family(
+            setOf("com.sec.android.app.sbrowser", "com.sec.android.app.sbrowser.beta"),
+            ObservedResults(Browser("com.sec.android.app.sbrowser", "Samsung Internet"), SAMSUNG),
+        ),
+        Family(
+            setOf("jp.co.yahoo.android.ybrowser"),
+            ObservedResults(Browser("jp.co.yahoo.android.ybrowser", "Y!ブラウザー"), YAHOO),
         ),
     )
 }
