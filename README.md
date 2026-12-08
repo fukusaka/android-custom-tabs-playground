@@ -41,7 +41,7 @@
 メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
 
 - **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
-- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus の派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus・DuckDuckGo の結果を表示し、Chrome・Firefox・Firefox Focus の派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
 ### イベントログ
 
@@ -176,6 +176,25 @@ Pixel 10a の Firefox Focus で、プリセットごとに確認した結果で�
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない（Focus はもともと履歴を残さない） |
 | `CustomTabsCallback.onNavigationEvent` | 未確認（「アクティビティを保持しない」によって Custom Tab を開いた時点で ViewModel ごと接続が切れるため） |
 
+## DuckDuckGo での確認結果
+
+Pixel 10a の DuckDuckGo で、プリセットごとに確認した結果です。
+
+| 機能 | 結果 |
+|---|---|
+| ツールバー色 | 反映される |
+| タイトル・閉じるアイコン | 変わらない |
+| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
+| `setActionButton` / `addMenuItem` | どちらも出ない |
+| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in DuckDuckGo」は残る |
+| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われない |
+| `setSecondaryToolbarViews` | 表示されない |
+| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
+| 下部シート・サイドシート | 横向きでも Partial にならず全画面で開く |
+| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
+
+Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーは、初回起動の画面（既定ブラウザの設定、利用規約など）が出るため、まだ確かめていません。
+
 ## 実装上の注意
 
 - **PendingIntent は `FLAG_MUTABLE` にする。** ブラウザが表示中の URL（下部ツールバーでは押された View の ID も）を Intent に詰めて送るため、IMMUTABLE だと受け取れません。
@@ -185,7 +204,7 @@ Pixel 10a の Firefox Focus で、プリセットごとに確認した結果で�
 - **選択内容は SavedStateHandle にも保存する。** Custom Tab の表示中は呼び出し元の Activity がバックグラウンドになり、「アクティビティを保持しない」やメモリ不足で破棄されることがあります。ViewModel だけに持たせると、戻ったときに選んだブラウザや設定が初期値に戻ります。
 - **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
 - **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
-- **Chrome は Custom Tab のツールバーに最小化ボタン（∨）を表示する。** 押すとタブが PiP（小窓）になります。
+- **Chrome は Custom Tab のツールバーで、閉じるボタンの右に最小化ボタン（∨、「タブを最小化」）を表示する。** 押すとタブが PiP（小窓）になります。
 
 ## 参考
 
