@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="#00696D"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/secondary_copy"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/action_copy_url"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/secondary_log"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/action_log"
+        android:textColor="#FFFFFF" />
+</LinearLayout>
