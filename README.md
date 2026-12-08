@@ -205,7 +205,7 @@ Pixel 10a で、プリセットごとに確認した結果です（○ 反映さ
 | `setCloseButtonPosition(END)` | ○ | ○ | ○ | ○ | × |
 | `setActionButton` | × | ○ | ○ | ○ | × |
 | `addMenuItem` | ○ | ○ | ○ | ○ | × |
-| `setBookmarksButtonEnabled(false)` | ? | ? | ? | ×（「ブックマークに追加」が残る） | － |
+| `setBookmarksButtonEnabled(false)` / `setDownloadButtonEnabled(false)` | ×（☆ も ↓ も残る） | △（☆ は消え、↓ は残る） | △（☆ は消え、↓ は残る） | ×（「ブックマークに追加」が残る） | － |
 | `setOpenInBrowserButtonState(OFF)` | × | × | × | × | × |
 | `setColorScheme(DARK)` + `setColorSchemeParams` | × | ○ | ○ | × | × |
 | `setSecondaryToolbarViews` | ○ | ○ | ○ | ○ | ×（Y!ブラウザーの検索バーが出る） |
