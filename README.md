@@ -124,6 +124,7 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
 | `setSecondaryToolbarViews` | 表示されない |
 | 下部シート | Partial にならず全画面で開く |
+| サイドシート | 横向き（約 914dp）でもサイドシートにならず全画面で開く |
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
 | `CustomTabsCallback.onNavigationEvent` | 届かない（接続とセッション作成はできる） |
 
