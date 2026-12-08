@@ -1,38 +1,69 @@
 # Custom Tabs Sample
 
-[Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)（`androidx.browser`）の主なカスタマイズを1画面で試せるサンプルアプリです。UI は Jetpack Compose で実装しています。
+[Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)（`androidx.browser`）のカスタマイズを試せるサンプルアプリです。UI は Jetpack Compose で実装しています。
 
 ## 機能
 
-| ボタン | 使っている API |
+### ブラウザ選択
+
+Custom Tabs に対応したブラウザ（`CustomTabsService` を持つアプリ）を一覧にし、どのブラウザで開くかを選べます。最初は既定ブラウザが選ばれた状態になり、選び直すとそのブラウザのサービスに接続し直します。開くときは `Intent#setPackage` で、選んだブラウザに開き先を固定します。
+
+### 設定を選んで開く
+
+`CustomTabsIntent.Builder` のパラメーターを1つずつ選んでから開けます。真偽値の項目は「未指定／ON／OFF」から選び、「未指定」のときは Builder メソッドを呼ばずにブラウザの既定に任せます。
+
+| グループ | 設定できる項目（API） |
 |---|---|
-| プリフェッチ (mayLaunchUrl) | `CustomTabsSession.mayLaunchUrl` |
-| シンプルに開く | 設定なしの `CustomTabsIntent` |
-| カスタマイズして開く | 配色（`setDefaultColorSchemeParams`）、`setShowTitle`、`setUrlBarHidingEnabled`、`setShareState`、`setCloseButtonIcon`、`setCloseButtonPosition`、`setActionButton`、`addMenuItem`、`setBookmarksButtonEnabled`、`setDownloadButtonEnabled`、`setOpenInBrowserButtonState`、`setStartAnimations` / `setExitAnimations` |
-| ダーク配色で開く | `setColorScheme`、`setColorSchemeParams`（ダーク用の配色を別に登録） |
-| 下部ツールバー付きで開く | `setSecondaryToolbarViews`（RemoteViews）、`setSecondaryToolbarColor` |
-| 下部シート (Partial) で開く | `setInitialActivityHeightPx`、`setToolbarCornerRadiusDp`、`setBackgroundInteractionEnabled` |
-| サイドシート (Partial) で開く | `setInitialActivityWidthPx`、`setActivitySideSheet*`（ブレークポイント・位置・区切り・角丸・最大化） |
-| 履歴を残さず開く (Ephemeral) | `setEphemeralBrowsingEnabled` |
+| ツールバー | `setShowTitle`、`setUrlBarHidingEnabled`、`setShareState`、`setCloseButtonIcon`、`setCloseButtonPosition`、`setCloseButtonEnabled`、`setActionButton`、`setBookmarksButtonEnabled`、`setDownloadButtonEnabled`、`setOpenInBrowserButtonState` |
+| 配色 | `setColorScheme`、`setDefaultColorSchemeParams` / `setColorSchemeParams`（ツールバー・ナビゲーションバー・区切り線・下部ツールバーの色、ダーク時のツールバー色） |
+| メニュー・追加 UI | `addMenuItem`、`setSecondaryToolbarViews`、`setSecondaryToolbarSwipeUpGesture`、`addCustomContentAction`（リンク長押しメニュー）、`setStartAnimations` / `setExitAnimations` |
+| Partial Custom Tab | `setInitialActivityHeightPx`（高さの変更可否）、`setToolbarCornerRadiusDp`、`setBackgroundInteractionEnabled`、`setInitialActivityWidthPx`、`setActivitySideSheet*`（ブレークポイント・位置・装飾・角丸・最大化） |
+| 挙動 | `setEphemeralBrowsingEnabled`、`setShareIdentityEnabled`、`setInstantAppsEnabled`、`setSendToExternalDefaultHandlerEnabled`、`setInitialNavigationAllowedToLeaveBrowser`、`setTranslateLocale`、`setNetwork`、セッションの有無 |
 
-画面下部のイベントログには、次のものを新しい順に表示します。
+非推奨の API（`setToolbarColor`、`addDefaultShareMenuItem`、`enableUrlBarHiding`、`addToolbarItem` など）と、ライブラリ内部向けの `setPendingSession` は対象外です。
 
-- ブラウザとの接続状態
+### プリセット
+
+よく使う組み合わせをボタン1つで開けます。設定画面の「プリセットから始める」で読み込んでから、一部だけ変えることもできます。
+
+| プリセット | 内容 |
+|---|---|
+| シンプル | 何も設定しない |
+| カスタマイズ | ツールバー色、タイトル、共有ボタン、閉じるボタンの差し替えと右端配置、アクションボタン、メニュー項目、ブックマーク・ダウンロードボタン非表示、アニメーション |
+| ダーク配色 | ダーク配色を強制し、ダーク用の配色を登録 |
+| 下部ツールバー | 下部ツールバーと上スワイプ |
+| 下部シート | 画面の 2/3 の高さの下部シート、裏のアプリを操作可能 |
+| サイドシート | ブレークポイント 320dp、右側、区切り線、上の角丸、最大化ボタン |
+| 履歴を残さない | Ephemeral |
+
+### イベントログ
+
+メイン画面の下部に、次のものを新しい順に表示します。
+
+- ブラウザとの接続状態と `mayLaunchUrl` の結果
 - `CustomTabsCallback.onNavigationEvent` で届くイベント（`TAB_SHOWN` / `NAVIGATION_STARTED` / `NAVIGATION_FINISHED` / `TAB_HIDDEN` など）
-- アクションボタン・メニュー項目・下部ツールバーの操作（アクションボタンと下部ツールバーの「URL をコピー」は、表示中の URL をクリップボードにもコピーする）
+- アクションボタン、メニュー項目、下部ツールバー、上スワイプ、リンク長押しメニューの操作（アクションボタンと下部ツールバーの「URL をコピー」は、表示中の URL をクリップボードにもコピーする）
 
 ## 構成
 
 ```
 app/src/main/java/com/example/customtabs/
-├── MainActivity.kt              操作画面。onStart / onStop でブラウザに接続・切断する
-├── CustomTabsConnector.kt       対応ブラウザへの接続、warmup、セッション作成、mayLaunchUrl、ナビゲーション通知
-├── CustomTabLauncher.kt         各ボタンの起動方法
-├── CustomTabActionReceiver.kt   アクションボタン・メニュー項目・下部ツールバーの PendingIntent を受ける
+├── MainActivity.kt              画面の切り替え
+├── MainScreen.kt                ブラウザ選択、プリセット、イベントログ
+├── OptionsScreen.kt             パラメーターを選ぶ画面
+├── MainViewModel.kt             選択中のブラウザ・設定・接続を保持する（画面回転で失われないようにするため）
+├── CustomTabOptions.kt          設定項目とプリセットの定義
+├── CustomTabLauncher.kt         設定から CustomTabsIntent を組み立てて開く
+├── BrowserFinder.kt             Custom Tabs 対応ブラウザの一覧と既定ブラウザ
+├── CustomTabsConnector.kt       ブラウザへの接続、warmup、セッション作成、mayLaunchUrl、ナビゲーション通知
+├── CustomTabActionReceiver.kt   ブラウザから届く PendingIntent を受ける
 └── EventLog.kt                  画面に表示するイベントログ（プロセス単位で保持）
 ```
 
-`AndroidManifest.xml` では、Android 11 以降のパッケージ可視性制限下でも Custom Tabs 対応ブラウザを検出できるよう、`<queries>` で `CustomTabsService` を宣言しています。
+`AndroidManifest.xml` では、次の2つを宣言しています。
+
+- `<queries>` で `CustomTabsService`：Android 11 以降のパッケージ可視性制限下でも対応ブラウザを一覧にするため
+- `ACCESS_NETWORK_STATE`：`setNetwork` に渡す現在のネットワークを取得するため
 
 ## 動作環境
 
@@ -63,21 +94,30 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 |---|---|
 | 配色・タイトル・閉じるアイコン・共有ボタン | 反映される |
 | `setCloseButtonPosition(END)` | 閉じるボタンが右端に、メニューボタンが左端に移る |
+| `setCloseButtonEnabled(false)` | 閉じるボタンが消える |
 | `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く |
 | `setBookmarksButtonEnabled(false)` / `setDownloadButtonEnabled(false)` | メニュー上段のブックマーク・ダウンロードアイコンが消える |
 | `setOpenInBrowserButtonState(OFF)` | メニューの「Open in Chrome browser」は残る |
 | `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用の配色が使われる（ページ本体の配色はサイト次第） |
 | `setSecondaryToolbarViews` | 表示され、押した View の ID が届く |
 | `setSecondaryToolbarColor` | 反映されない（背景が白のまま） |
+| `setSecondaryToolbarSwipeUpGesture` | 下部ツールバーを上にスワイプすると PendingIntent が届く（URL などは付かない） |
+| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が追加され、押すとリンクのテキストと URL が届く |
 | 下部シート + `setBackgroundInteractionEnabled(true)` | シートを開いたまま裏のアプリを操作できる |
+| セッションなしで下部シートを指定 | Partial にならず全画面で開く |
 | サイドシート | 縦向きのスマートフォンでは、ブレークポイントを 320dp に下げても下部シートになる。横向き（約 914dp）ではサイドシートになる |
 | `setEphemeralBrowsingEnabled(true)` | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
+| `setShareIdentityEnabled` / `setInstantAppsEnabled` / `setSendToExternalDefaultHandlerEnabled` / `setInitialNavigationAllowedToLeaveBrowser` / `setTranslateLocale` / `setNetwork` | 指定しても問題なく開くが、見た目での違いは確認できていない |
+
+ブラウザ選択は、エミュレータの対応ブラウザが Chrome だけだったため、別のブラウザへ切り替える動作は確認できていません。
 
 ## 実装上の注意
 
 - **PendingIntent は `FLAG_MUTABLE` にする。** ブラウザが表示中の URL（下部ツールバーでは押された View の ID も）を Intent に詰めて送るため、IMMUTABLE だと受け取れません。
+- **ブラウザから届く情報の入れ場所は操作ごとに違う。** アクションボタン・メニュー項目・下部ツールバーは Intent の data に表示中の URL が入ります。リンク長押しメニューは `EXTRA_CONTEXT_LINK_URL` / `EXTRA_CONTEXT_LINK_TEXT` に対象リンクが入り、data は空です。上スワイプには何も付きません。
 - **操作の結果を Toast で出さない。** Custom Tab の表示中はアプリがバックグラウンド扱いになり、通知許可がないと Toast が抑止されます。このサンプルではクリップボードへのコピーとイベントログで結果を示しています。
-- **下部ツールバーの背景色はレイアウト側でも指定する。** `setSecondaryToolbarColor` が反映されないブラウザがあり、白文字が白背景に溶けて見えなくなります。
+- **下部ツールバーの背景色は RemoteViews 側でも塗る。** `setSecondaryToolbarColor` が反映されないブラウザがあり、白文字が白背景に溶けて見えなくなります。
+- **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
 - **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
 - **Chrome は Custom Tab のツールバーに最小化ボタン（∨）を表示する。** 押すとタブが PiP（小窓）になります。
 
