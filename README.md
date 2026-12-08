@@ -96,6 +96,24 @@ Android SDK（compileSdk 37）が必要です。`local.properties` に `sdk.dir`
 | Kotlin | 2.4.21 |
 | androidx.browser | 1.10.0 |
 
+## Custom Tabs 対応ブラウザと宣言している機能
+
+Pixel 10a（Android API 37）に入れたブラウザについて、`CustomTabsService` を持つか（ブラウザ選択に出るか）と、intent-filter に宣言しているカテゴリを調べた結果です。「宣言」は目安で、宣言がなくても動く機能があります（Firefox は何も宣言していませんが、配色の指定は反映されます）。
+
+| ブラウザ | パッケージ名 | 履歴を残さない | ネットワーク指定 | Auth Tab | 配色 | ナビゲーションバー色 | TWA | TWA 全画面 | Web Share Target |
+|---|---|---|---|---|---|---|---|---|---|
+| Chrome（Beta / Dev / Canary も同じ） | `com.android.chrome` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Edge（Beta も同じ） | `com.microsoft.emmx` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Brave（Beta / Nightly も同じ） | `com.brave.browser` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Vivaldi | `com.vivaldi.browser` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Samsung Internet（Beta も同じ） | `com.sec.android.app.sbrowser` | － | ○ | － | － | － | ○ | ○ | － |
+| DuckDuckGo | `com.duckduckgo.mobile.android` | － | － | － | － | － | － | － | － |
+| Y!ブラウザー | `jp.co.yahoo.android.ybrowser` | － | － | － | － | － | － | － | － |
+| Firefox（Beta / Nightly も同じ） | `org.mozilla.firefox` | － | － | － | － | － | － | － | － |
+| Firefox Focus（Nightly・Klar も同じ） | `org.mozilla.focus` | － | － | － | － | － | － | － | － |
+
+Opera（`com.opera.browser`、Beta・GX・Mini を含む）は `CustomTabsService` を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
+
 ## Chrome での確認結果
 
 API 37 のエミュレータ上の Chrome で確認した結果です。ブラウザやバージョンが違うと結果も変わることがあります。
