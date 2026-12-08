@@ -123,7 +123,7 @@ private fun BrowserPickerDialog(
         onDismissRequest = onDismiss,
         title = { Text("ブラウザを選択") },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (browsers.isEmpty()) Text("見つかりません")
                 browsers.forEach { browser ->
                     BrowserRow(
