@@ -209,7 +209,7 @@ Pixel 10a で、プリセットごとに確認した結果です（○ 反映さ
 | `setOpenInBrowserButtonState(OFF)` | × | × | × | × | × |
 | `setColorScheme(DARK)` + `setColorSchemeParams` | × | ○ | ○ | × | × |
 | `setSecondaryToolbarViews` | ○ | ○ | ○ | ○ | ×（Y!ブラウザーの検索バーが出る） |
-| `addCustomContentAction`（リンク） | ○ | ○ | ○ | ?（adb の長押しではメニューが出なかった） | × |
+| `addCustomContentAction`（リンク） | ○ | ○ | ○ | × | × |
 | 下部シート | ○ | ○ | ○ | ○ | × |
 | サイドシート（横向き） | ○ | ○ | ○ | ○ | × |
 | `setEphemeralBrowsingEnabled(true)` | ○ | ○ | ○ | × | × |
