@@ -2,6 +2,7 @@ package com.example.customtabs
 
 enum class Outcome(val label: String) {
     WORKS("対応"),
+    PARTIAL("一部"),
     IGNORED("非対応"),
     NOT_APPLICABLE("該当なし"),
     UNTESTED("未確認"),
@@ -84,6 +85,21 @@ object ObservedSupport {
         Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
     )
 
+    private val DUCKDUCKGO = mapOf(
+        Feature.TOOLBAR to Observation(Outcome.PARTIAL, "ツールバー色だけ反映。タイトルと閉じるアイコンは変わらない"),
+        Feature.CLOSE_BUTTON_END to Observation(Outcome.IGNORED, "左端のまま"),
+        Feature.ACTION_AND_MENU to Observation(Outcome.IGNORED, "どちらも出ない"),
+        Feature.HIDE_BOOKMARK_DOWNLOAD to Observation(Outcome.NOT_APPLICABLE, "メニューにもともとない"),
+        Feature.OPEN_IN_BROWSER_OFF to Observation(Outcome.IGNORED, "「Open in DuckDuckGo」が残る"),
+        Feature.DARK_SCHEME to Observation(Outcome.IGNORED, "ダーク用のツールバー色が使われない"),
+        Feature.SECONDARY_TOOLBAR to Observation(Outcome.IGNORED, "表示されない"),
+        Feature.CONTENT_ACTION to Observation(Outcome.IGNORED, "メニューに出ない"),
+        Feature.BOTTOM_SHEET to Observation(Outcome.IGNORED, "全画面で開く"),
+        Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
+        Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
+        Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
+    )
+
     private class Family(val packages: Set<String>, val results: ObservedResults)
 
     // 派生版は安定版と同じエンジン・UI のため、安定版で確かめた結果を当てはめる
@@ -99,6 +115,10 @@ object ObservedSupport {
         Family(
             setOf("org.mozilla.focus", "org.mozilla.focus.beta", "org.mozilla.focus.nightly", "org.mozilla.klar"),
             ObservedResults(Browser("org.mozilla.focus", "Firefox Focus"), FOCUS),
+        ),
+        Family(
+            setOf("com.duckduckgo.mobile.android"),
+            ObservedResults(Browser("com.duckduckgo.mobile.android", "DuckDuckGo"), DUCKDUCKGO),
         ),
     )
 }

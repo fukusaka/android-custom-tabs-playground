@@ -19,6 +19,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -104,6 +105,8 @@ fun SupportScreen(
 private fun Mark(label: String, outcome: Outcome) {
     val (container, content) = when (outcome) {
         Outcome.WORKS -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        // テーマの tertiary は error と見分けにくいため、琥珀色を直接指定する
+        Outcome.PARTIAL -> Color(0xFFFFE08A) to Color(0xFF3D2E00)
         Outcome.IGNORED -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
         else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
     }
