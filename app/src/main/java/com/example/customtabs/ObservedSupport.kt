@@ -9,6 +9,9 @@ enum class Outcome(val label: String) {
 
 data class Observation(val outcome: Outcome, val note: String = "")
 
+/** [testedOn] は実際に確かめたブラウザ。派生版を選んだときは安定版になる。 */
+data class ObservedResults(val testedOn: Browser, val observations: Map<Feature, Observation>)
+
 /** 問い合わせ API では分からない機能。[tryOptions] はその機能を試すための設定。 */
 enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
     TOOLBAR("ツールバー色・タイトル・閉じるアイコン", Preset.CUSTOMIZED.options),
@@ -34,7 +37,7 @@ enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
 /** このサンプルで実際に開いて確かめた結果。README の確認結果と同じ内容。 */
 object ObservedSupport {
 
-    fun of(packageName: String?): Map<Feature, Observation>? = results[packageName]
+    fun of(packageName: String?): ObservedResults? = results.firstOrNull { packageName in it.packages }?.results
 
     private val CHROME = mapOf(
         Feature.TOOLBAR to Observation(Outcome.WORKS),
@@ -81,9 +84,21 @@ object ObservedSupport {
         Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
     )
 
-    private val results = mapOf(
-        "com.android.chrome" to CHROME,
-        "org.mozilla.firefox" to FIREFOX,
-        "org.mozilla.focus" to FOCUS,
+    private class Family(val packages: Set<String>, val results: ObservedResults)
+
+    // 派生版は安定版と同じエンジン・UI のため、安定版で確かめた結果を当てはめる
+    private val results = listOf(
+        Family(
+            setOf("com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary"),
+            ObservedResults(Browser("com.android.chrome", "Chrome"), CHROME),
+        ),
+        Family(
+            setOf("org.mozilla.firefox", "org.mozilla.firefox_beta", "org.mozilla.fenix"),
+            ObservedResults(Browser("org.mozilla.firefox", "Firefox"), FIREFOX),
+        ),
+        Family(
+            setOf("org.mozilla.focus", "org.mozilla.focus.beta", "org.mozilla.focus.nightly", "org.mozilla.klar"),
+            ObservedResults(Browser("org.mozilla.focus", "Firefox Focus"), FOCUS),
+        ),
     )
 }

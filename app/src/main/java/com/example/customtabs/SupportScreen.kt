@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 fun SupportScreen(
     browser: Browser?,
     capabilities: List<Capability>,
-    observed: Map<Feature, Observation>?,
+    observed: ObservedResults?,
     onTry: (CustomTabOptions) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -71,15 +71,19 @@ fun SupportScreen(
 
             Heading("このサンプルで確かめた結果")
             Text(
-                if (observed == null) {
-                    "このブラウザはまだ確かめていません。「試す」で開いて、反映されるかを見てください。"
-                } else {
-                    "問い合わせでは分からない機能を、実際に開いて確かめた結果です。ブラウザのバージョンによって変わることがあります。"
+                when {
+                    observed == null ->
+                        "このブラウザはまだ確かめていません。「試す」で開いて、反映されるかを見てください。"
+                    observed.testedOn.packageName != browser?.packageName ->
+                        "${observed.testedOn.label}（${observed.testedOn.packageName}）で確かめた結果です。" +
+                            "派生版は新しい機能が先に入っていることがあるため、「試す」で開いて確かめてください。"
+                    else ->
+                        "問い合わせでは分からない機能を、実際に開いて確かめた結果です。ブラウザのバージョンによって変わることがあります。"
                 },
                 style = MaterialTheme.typography.bodySmall,
             )
             Feature.entries.forEach { feature ->
-                val observation = observed?.get(feature) ?: Observation(Outcome.UNTESTED)
+                val observation = observed?.observations?.get(feature) ?: Observation(Outcome.UNTESTED)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Mark(observation.outcome.label, observation.outcome)
                     Column(Modifier.weight(1f)) {
