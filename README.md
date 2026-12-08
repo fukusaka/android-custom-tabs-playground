@@ -41,7 +41,7 @@
 メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
 
 - **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
-- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus・DuckDuckGo の結果を表示し、Chrome・Firefox・Firefox Focus の派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus・DuckDuckGo・Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーの結果を表示し、派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar、Edge Beta、Brave Beta / Nightly、Samsung Internet Beta）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
 ### イベントログ
 
@@ -193,7 +193,32 @@ Pixel 10a の DuckDuckGo で、プリセットごとに確認した結果です�
 | 下部シート・サイドシート | 横向きでも Partial にならず全画面で開く |
 | `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
 
-Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーは、初回起動の画面（既定ブラウザの設定、利用規約など）が出るため、まだ確かめていません。
+## Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーでの確認結果
+
+Pixel 10a で、プリセットごとに確認した結果です（○ 反映される、△ 一部、× 反映されない、－ 該当なし、? 未確認）。
+
+| 機能 | Edge | Brave | Vivaldi | Samsung Internet | Y!ブラウザー |
+|---|---|---|---|---|---|
+| ツールバー色 | × | ○ | ○ | × | ○ |
+| タイトル | ○ | ○ | ○ | ○ | ○ |
+| 閉じるアイコンの差し替え | × | ○ | ○ | ○ | × |
+| `setCloseButtonPosition(END)` | ○ | ○ | ○ | ○ | × |
+| `setActionButton` | × | ○ | ○ | ○ | × |
+| `addMenuItem` | ○ | ○ | ○ | ○ | × |
+| `setBookmarksButtonEnabled(false)` | ? | ? | ? | ×（「ブックマークに追加」が残る） | － |
+| `setOpenInBrowserButtonState(OFF)` | × | × | × | × | × |
+| `setColorScheme(DARK)` + `setColorSchemeParams` | × | ○ | ○ | × | × |
+| `setSecondaryToolbarViews` | ○ | ○ | ○ | ○ | ×（Y!ブラウザーの検索バーが出る） |
+| `addCustomContentAction`（リンク） | ○ | ○ | ○ | ?（adb の長押しではメニューが出なかった） | × |
+| 下部シート | ○ | ○ | ○ | ○ | × |
+| サイドシート（横向き） | ○ | ○ | ○ | ○ | × |
+| `setEphemeralBrowsingEnabled(true)` | ○ | ○ | ○ | × | × |
+| `CustomTabsCallback.onNavigationEvent` | ○ | ○ | ○ | ○ | × |
+
+- Chromium ベースの Brave と Vivaldi は、Chrome とほぼ同じ結果です。
+- Edge・Samsung Internet はツールバー色を反映しないため、ダーク配色の指定も見た目に出ません。
+- Y!ブラウザーは、ツールバー色とタイトル以外ほとんど反映しません。
+- `setOpenInBrowserButtonState(OFF)` は、確かめたどのブラウザでもメニューの「〜で開く」を消しませんでした。
 
 ## 実装上の注意
 
