@@ -41,7 +41,7 @@
 メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
 
 - **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
-- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus 以外は「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus の派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
 ### イベントログ
 
