@@ -6,7 +6,7 @@
 
 ### ブラウザ選択
 
-Custom Tabs に対応したブラウザ（`CustomTabsService` を持つアプリ）を一覧にし、どのブラウザで開くかを選べます。最初は既定ブラウザが選ばれた状態になり、選び直すとそのブラウザのサービスに接続し直します。開くときは `Intent#setPackage` で、選んだブラウザに開き先を固定します。
+メイン画面のブラウザ欄を押すと、Custom Tabs に対応したブラウザ（`CustomTabsService` を持つアプリ）がポップアップで一覧表示され、どのブラウザで開くかを選べます。一覧はポップアップを開くたびに取り直すため、アプリの起動中に入れたブラウザも表示されます。最初は既定ブラウザが選ばれた状態になり、選び直すとそのブラウザのサービスに接続し直します。開くときは `Intent#setPackage` で、選んだブラウザに開き先を固定します。
 
 ### 設定を選んで開く
 
@@ -109,7 +109,7 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | `setEphemeralBrowsingEnabled(true)` | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
 | `setShareIdentityEnabled` / `setInstantAppsEnabled` / `setSendToExternalDefaultHandlerEnabled` / `setInitialNavigationAllowedToLeaveBrowser` / `setTranslateLocale` / `setNetwork` | 指定しても問題なく開くが、見た目での違いは確認できていない |
 
-ブラウザ選択は、エミュレータの対応ブラウザが Chrome だけだったため、別のブラウザへ切り替える動作は確認できていません。
+ブラウザ選択は、実機（Pixel 10a）で Chrome と Firefox Focus を切り替えて確認しました。選んだブラウザに接続し直し、そのブラウザの Custom Tab で開きます。Firefox Focus でも「カスタマイズ」のツールバー色・タイトル・閉じるアイコン・アクションボタン・共有ボタンは反映され、`onNavigationEvent` も届きますが、`setCloseButtonPosition(END)` を指定しても閉じるボタンは左端のままでした。
 
 ## 実装上の注意
 
