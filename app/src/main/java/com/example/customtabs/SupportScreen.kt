@@ -13,11 +13,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -93,18 +95,29 @@ fun SupportScreen(
     }
 }
 
+// 押せない表示専用のため、Chip ではなく Surface で作る
 @Composable
 private fun Mark(label: String, outcome: Outcome) {
-    Text(
-        label,
-        modifier = Modifier.width(80.dp),
-        style = MaterialTheme.typography.labelLarge,
-        color = when (outcome) {
-            Outcome.WORKS -> MaterialTheme.colorScheme.primary
-            Outcome.IGNORED -> MaterialTheme.colorScheme.error
-            else -> MaterialTheme.colorScheme.onSurfaceVariant
-        },
-    )
+    val (container, content) = when (outcome) {
+        Outcome.WORKS -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        Outcome.IGNORED -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Surface(
+        color = container,
+        contentColor = content,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier
+            .padding(end = 12.dp)
+            .width(80.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(vertical = 6.dp),
+        )
+    }
 }
 
 @Composable
