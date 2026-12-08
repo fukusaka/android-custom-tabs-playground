@@ -7,25 +7,33 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
+import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
 
 enum class Screen { MAIN, OPTIONS }
 
-// 画面回転でサービス接続と編集中の設定が失われないよう ViewModel に持たせる
-class MainViewModel(application: Application) : AndroidViewModel(application) {
+// 画面回転でサービス接続と編集中の設定が失われないよう ViewModel に持たせる。
+// 「アクティビティを保持しない」やプロセス終了では ViewModel も破棄されるため、選択内容は SavedStateHandle にも残す
+class MainViewModel(
+    application: Application,
+    private val savedState: SavedStateHandle,
+) : AndroidViewModel(application) {
 
     private val connector = CustomTabsConnector(application, EventLog::add)
 
     var browsers: List<Browser> by mutableStateOf(BrowserFinder.findCustomTabsBrowsers(application))
         private set
 
-    var selectedBrowser: String? by mutableStateOf(
+    var selectedBrowser: String? by saved(
+        KEY_BROWSER,
         BrowserFinder.defaultPackage(application) ?: browsers.firstOrNull()?.packageName,
     )
         private set
 
-    var url by mutableStateOf("https://developer.chrome.com/docs/android/custom-tabs")
-    var options by mutableStateOf(CustomTabOptions())
-    var screen by mutableStateOf(Screen.MAIN)
+    var url: String by saved(KEY_URL, "https://developer.chrome.com/docs/android/custom-tabs")
+    var options: CustomTabOptions by saved(KEY_OPTIONS, CustomTabOptions())
+    var screen: Screen by saved(KEY_SCREEN, Screen.MAIN)
 
     init {
         selectedBrowser?.let(connector::connect)
@@ -51,5 +59,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() {
         connector.unbind()
+    }
+
+    private fun <T> saved(key: String, default: T): ReadWriteProperty<Any?, T> {
+        val state = mutableStateOf(savedState[key] ?: default)
+        return object : ReadWriteProperty<Any?, T> {
+            override fun getValue(thisRef: Any?, property: KProperty<*>): T = state.value
+            override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
+                state.value = value
+                savedState[key] = value
+            }
+        }
+    }
+
+    private companion object {
+        const val KEY_BROWSER = "browser"
+        const val KEY_URL = "url"
+        const val KEY_OPTIONS = "options"
+        const val KEY_SCREEN = "screen"
     }
 }

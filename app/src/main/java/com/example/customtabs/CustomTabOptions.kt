@@ -84,6 +84,7 @@ enum class TranslateLocale(override val label: String, val tag: String?) : Choic
     UNSET("未指定", null), JA("日本語", "ja"), EN("英語", "en"),
 }
 
+// SavedStateHandle で Bundle に保存するため Serializable にする
 data class CustomTabOptions(
     // ツールバー
     val showTitle: Toggle = Toggle.UNSET,
@@ -128,7 +129,7 @@ data class CustomTabOptions(
     val translateLocale: TranslateLocale = TranslateLocale.UNSET,
     val bindToActiveNetwork: Boolean = false,
     val useSession: Boolean = true,
-)
+) : java.io.Serializable
 
 enum class Preset(override val label: String, val options: CustomTabOptions) : Choice {
     SIMPLE("シンプル", CustomTabOptions()),
