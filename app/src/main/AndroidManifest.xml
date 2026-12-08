@@ -23,7 +23,7 @@
         </activity>
 
         <receiver
-            android:name=".MenuActionReceiver"
+            android:name=".CustomTabActionReceiver"
             android:exported="false" />
     </application>
 </manifest>
