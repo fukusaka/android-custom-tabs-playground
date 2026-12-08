@@ -111,6 +111,22 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 
 ブラウザ選択は、実機（Pixel 10a）で Chrome と Firefox Focus を切り替えて確認しました。選んだブラウザに接続し直し、そのブラウザの Custom Tab で開きます。Firefox Focus でも「カスタマイズ」のツールバー色・タイトル・閉じるアイコン・アクションボタン・共有ボタンは反映され、`onNavigationEvent` も届きますが、`setCloseButtonPosition(END)` を指定しても閉じるボタンは左端のままでした。
 
+## Firefox での確認結果
+
+同じエミュレータに Firefox 161.0.1 を入れ、プリセットごとに確認した結果です。
+
+| 機能 | 結果 |
+|---|---|
+| ツールバー色・タイトル・閉じるアイコン | 反映される |
+| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
+| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
+| `setBookmarksButtonEnabled(false)` | メニューの「Bookmark page」は残る |
+| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
+| `setSecondaryToolbarViews` | 表示されない |
+| 下部シート | Partial にならず全画面で開く |
+| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
+| `CustomTabsCallback.onNavigationEvent` | 届かない（接続とセッション作成はできる） |
+
 ## 実装上の注意
 
 - **PendingIntent は `FLAG_MUTABLE` にする。** ブラウザが表示中の URL（下部ツールバーでは押された View の ID も）を Intent に詰めて送るため、IMMUTABLE だと受け取れません。
