@@ -41,6 +41,17 @@
 
 一覧の下のリンクから、そのブラウザの確認結果のページを開けます。
 
+## Auth Tab
+
+メイン画面の「Auth Tab で開く」で、[`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent) を使ってログイン役のページ（[`docs/auth/index.html`](auth/index.html)、GitHub Pages で配信）を開きます。戻り先は 2 通りから選べます。
+
+- **カスタムスキーム**：`com.example.customtabs://callback`
+- **https**：`https://fukusaka.github.io/android-custom-tabs-playground/auth/callback.html`。`fukusaka.github.io` には `assetlinks.json` を置いていないため、所有の確認に失敗します。
+
+ページの「ログインする」を押すと、戻り先に `code` を付けて移ります。Auth Tab が返した結果コードと URL はイベントログに出ます。
+
+Auth Tab に対応していないブラウザは、通常の Custom Tab として開きます。そのため、カスタムスキームへのリダイレクトは `AuthRedirectActivity` の intent-filter で受けてログに出し、Custom Tab を閉じてアプリに戻ります。
+
 ## ドキュメント
 
 メイン画面の「ドキュメント」から、README と[ブラウザごとの確認結果](browsers/README.md)を開けます。アプリに同梱せず、GitHub 上の最新版を選んでいるブラウザの Custom Tab で開きます。
