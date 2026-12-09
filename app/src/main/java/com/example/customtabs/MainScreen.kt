@@ -45,7 +45,7 @@ fun MainScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Custom Tabs Sample", style = MaterialTheme.typography.headlineSmall)
+            Text("Custom Tabs Playground", style = MaterialTheme.typography.headlineSmall)
 
             var showPicker by rememberSaveable { mutableStateOf(false) }
             val selected = viewModel.browsers.find { it.packageName == viewModel.selectedBrowser }
