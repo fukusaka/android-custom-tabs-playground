@@ -104,17 +104,6 @@ Chrome・Brave・Vivaldi・Edge・Samsung Internet・Firefox・Firefox Focus・D
 - `setOpenInBrowserButtonState(OFF)` は、どのブラウザでも効きませんでした。
 - Opera は `CustomTabsService` を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
 
-## 実装上の注意
-
-- **PendingIntent は `FLAG_MUTABLE` にする。** ブラウザが表示中の URL（下部ツールバーでは押された View の ID も）を Intent に詰めて送るため、IMMUTABLE だと受け取れません。
-- **ブラウザから届く情報の入れ場所は操作ごとに違う。** アクションボタン・メニュー項目・下部ツールバーは Intent の data に表示中の URL が入ります。リンク長押しメニューは `EXTRA_CONTEXT_LINK_URL` / `EXTRA_CONTEXT_LINK_TEXT` に対象リンクが入り、data は空です。上スワイプには何も付きません。
-- **操作の結果を Toast で出さない。** Custom Tab の表示中はアプリがバックグラウンド扱いになり、通知許可がないと Toast が抑止されます。このサンプルではクリップボードへのコピーとイベントログで結果を示しています。
-- **下部ツールバーの背景色は RemoteViews 側でも塗る。** `setSecondaryToolbarColor` が反映されないブラウザがあり、白文字が白背景に溶けて見えなくなります。
-- **選択内容は SavedStateHandle にも保存する。** Custom Tab の表示中は呼び出し元の Activity がバックグラウンドになり、「アクティビティを保持しない」やメモリ不足で破棄されることがあります。ViewModel だけに持たせると、戻ったときに選んだブラウザや設定が初期値に戻ります。
-- **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
-- **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
-- **Chrome・Edge の最小化ボタン（∨）は消せない。** アプリから消す API はなく、下部シート・サイドシートで開いたときだけ表示されません（[Chrome での確認結果](docs/chrome.md#最小化ボタン)）。
-
 ## 参考
 
 - [Overview of Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)
