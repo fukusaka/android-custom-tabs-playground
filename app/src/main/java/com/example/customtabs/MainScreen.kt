@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 fun MainScreen(
     viewModel: MainViewModel,
     onLaunch: (CustomTabOptions) -> Unit,
+    onOpenDoc: (String) -> Unit,
 ) {
     Scaffold { padding ->
         Column(
@@ -103,6 +104,13 @@ fun MainScreen(
                 Button(onClick = { onLaunch(preset.options) }, modifier = Modifier.fillMaxWidth()) {
                     Text("${preset.label}で開く")
                 }
+            }
+
+            HorizontalDivider()
+            Text("ドキュメント", style = MaterialTheme.typography.titleSmall)
+            Row {
+                TextButton(onClick = { onOpenDoc(Docs.README) }) { Text("README") }
+                TextButton(onClick = { onOpenDoc(Docs.BROWSERS) }) { Text("ブラウザごとの確認結果") }
             }
 
             HorizontalDivider()

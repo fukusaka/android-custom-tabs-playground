@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
                     Screen.MAIN -> MainScreen(
                         viewModel = viewModel,
                         onLaunch = { viewModel.launch(this, it) },
+                        onOpenDoc = { viewModel.openDoc(this, it) },
                     )
                     Screen.OPTIONS -> {
                         BackHandler { viewModel.screen = Screen.MAIN }
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
                             capabilities = remember(browser) { viewModel.capabilities() },
                             observed = ObservedSupport.of(browser?.packageName),
                             onTry = { viewModel.launch(this, it) },
+                            onOpenDoc = { viewModel.openDoc(this, it) },
                             onBack = { viewModel.screen = Screen.MAIN },
                         )
                     }

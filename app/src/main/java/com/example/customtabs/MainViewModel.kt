@@ -60,6 +60,10 @@ class MainViewModel(
         CustomTabLauncher.launch(activity, url.toUri(), options, selectedBrowser, connector.session)
     }
 
+    fun openDoc(activity: Context, docUrl: String) {
+        CustomTabLauncher.launch(activity, docUrl.toUri(), CustomTabOptions(), selectedBrowser, connector.session)
+    }
+
     override fun onCleared() {
         connector.unbind()
     }

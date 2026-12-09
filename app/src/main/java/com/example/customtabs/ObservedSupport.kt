@@ -10,8 +10,12 @@ enum class Outcome(val label: String) {
 
 data class Observation(val outcome: Outcome, val note: String = "")
 
-/** [testedOn] は実際に確かめたブラウザ。派生版を選んだときは安定版になる。 */
-data class ObservedResults(val testedOn: Browser, val observations: Map<Feature, Observation>)
+/** [testedOn] は実際に確かめたブラウザ。派生版を選んだときは安定版になる。[docPage] は docs/browsers/ のファイル名。 */
+data class ObservedResults(
+    val testedOn: Browser,
+    val docPage: String,
+    val observations: Map<Feature, Observation>,
+)
 
 /** 問い合わせ API では分からない機能。[tryOptions] はその機能を試すための設定。 */
 enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
@@ -181,39 +185,39 @@ object ObservedSupport {
     private val results = listOf(
         Family(
             setOf("com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary"),
-            ObservedResults(Browser("com.android.chrome", "Chrome"), CHROME),
+            ObservedResults(Browser("com.android.chrome", "Chrome"), "chrome.md", CHROME),
         ),
         Family(
             setOf("org.mozilla.firefox", "org.mozilla.firefox_beta", "org.mozilla.fenix"),
-            ObservedResults(Browser("org.mozilla.firefox", "Firefox"), FIREFOX),
+            ObservedResults(Browser("org.mozilla.firefox", "Firefox"), "firefox.md", FIREFOX),
         ),
         Family(
             setOf("org.mozilla.focus", "org.mozilla.focus.beta", "org.mozilla.focus.nightly", "org.mozilla.klar"),
-            ObservedResults(Browser("org.mozilla.focus", "Firefox Focus"), FOCUS),
+            ObservedResults(Browser("org.mozilla.focus", "Firefox Focus"), "firefox-focus.md", FOCUS),
         ),
         Family(
             setOf("com.duckduckgo.mobile.android"),
-            ObservedResults(Browser("com.duckduckgo.mobile.android", "DuckDuckGo"), DUCKDUCKGO),
+            ObservedResults(Browser("com.duckduckgo.mobile.android", "DuckDuckGo"), "duckduckgo.md", DUCKDUCKGO),
         ),
         Family(
             setOf("com.microsoft.emmx", "com.microsoft.emmx.beta"),
-            ObservedResults(Browser("com.microsoft.emmx", "Edge"), EDGE),
+            ObservedResults(Browser("com.microsoft.emmx", "Edge"), "edge.md", EDGE),
         ),
         Family(
             setOf("com.brave.browser", "com.brave.browser_beta", "com.brave.browser_nightly"),
-            ObservedResults(Browser("com.brave.browser", "Brave"), BRAVE),
+            ObservedResults(Browser("com.brave.browser", "Brave"), "brave.md", BRAVE),
         ),
         Family(
             setOf("com.vivaldi.browser"),
-            ObservedResults(Browser("com.vivaldi.browser", "Vivaldi"), VIVALDI),
+            ObservedResults(Browser("com.vivaldi.browser", "Vivaldi"), "vivaldi.md", VIVALDI),
         ),
         Family(
             setOf("com.sec.android.app.sbrowser", "com.sec.android.app.sbrowser.beta"),
-            ObservedResults(Browser("com.sec.android.app.sbrowser", "Samsung Internet"), SAMSUNG),
+            ObservedResults(Browser("com.sec.android.app.sbrowser", "Samsung Internet"), "samsung-internet.md", SAMSUNG),
         ),
         Family(
             setOf("jp.co.yahoo.android.ybrowser"),
-            ObservedResults(Browser("jp.co.yahoo.android.ybrowser", "Y!ブラウザー"), YAHOO),
+            ObservedResults(Browser("jp.co.yahoo.android.ybrowser", "Y!ブラウザー"), "yahoo-browser.md", YAHOO),
         ),
     )
 }

@@ -29,6 +29,7 @@ fun SupportScreen(
     capabilities: List<Capability>,
     observed: ObservedResults?,
     onTry: (CustomTabOptions) -> Unit,
+    onOpenDoc: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     Scaffold(
@@ -95,6 +96,13 @@ fun SupportScreen(
                     }
                     TextButton(onClick = { onTry(feature.tryOptions) }) { Text("試す") }
                 }
+            }
+            if (observed != null) {
+                TextButton(onClick = { onOpenDoc(Docs.browser(observed.docPage)) }) {
+                    Text("${observed.testedOn.label} の確認結果を詳しく見る")
+                }
+            } else {
+                TextButton(onClick = { onOpenDoc(Docs.BROWSERS) }) { Text("ほかのブラウザの確認結果を見る") }
             }
         }
     }
