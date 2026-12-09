@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "CustomTabsSample"
+rootProject.name = "android-custom-tabs-playground"
 include(":app")
