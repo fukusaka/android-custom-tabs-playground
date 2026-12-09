@@ -41,7 +41,7 @@
 メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
 
 - **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
-- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、下の「確認結果」の内容を表示します。Chrome・Firefox・Firefox Focus・DuckDuckGo・Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーの結果を表示し、派生版（Chrome Beta / Dev / Canary、Firefox Beta / Nightly、Firefox Focus Beta / Nightly、Firefox Klar、Edge Beta、Brave Beta / Nightly、Samsung Internet Beta）には安定版の結果を当てはめ、その旨を表示します。それ以外のブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、[docs/](docs/README.md) の確認結果を表示します。派生版（Chrome Beta や Firefox Nightly など）には安定版の結果を当てはめ、その旨を表示します。確かめていないブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
 ### イベントログ
 
@@ -96,129 +96,13 @@ Android SDK（compileSdk 37）が必要です。`local.properties` に `sdk.dir`
 | Kotlin | 2.4.21 |
 | androidx.browser | 1.10.0 |
 
-## Custom Tabs 対応ブラウザと宣言している機能
+## ブラウザごとの確認結果
 
-Pixel 10a（Android API 37）に入れたブラウザについて、`CustomTabsService` を持つか（ブラウザ選択に出るか）と、intent-filter に宣言しているカテゴリを調べた結果です。「宣言」は目安で、宣言がなくても動く機能があります（Firefox は何も宣言していませんが、配色の指定は反映されます）。
+Chrome・Brave・Vivaldi・Edge・Samsung Internet・Firefox・Firefox Focus・DuckDuckGo・Y!ブラウザーで確かめた結果は [docs/](docs/README.md) にまとめています。
 
-| ブラウザ | パッケージ名 | 履歴を残さない | ネットワーク指定 | Auth Tab | 配色 | ナビゲーションバー色 | TWA | TWA 全画面 | Web Share Target |
-|---|---|---|---|---|---|---|---|---|---|
-| Chrome（Beta / Dev / Canary も同じ） | `com.android.chrome` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Edge（Beta も同じ） | `com.microsoft.emmx` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Brave（Beta / Nightly も同じ） | `com.brave.browser` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Vivaldi | `com.vivaldi.browser` | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Samsung Internet（Beta も同じ） | `com.sec.android.app.sbrowser` | － | ○ | － | － | － | ○ | ○ | － |
-| DuckDuckGo | `com.duckduckgo.mobile.android` | － | － | － | － | － | － | － | － |
-| Y!ブラウザー | `jp.co.yahoo.android.ybrowser` | － | － | － | － | － | － | － | － |
-| Firefox（Beta / Nightly も同じ） | `org.mozilla.firefox` | － | － | － | － | － | － | － | － |
-| Firefox Focus（Nightly・Klar も同じ） | `org.mozilla.focus` | － | － | － | － | － | － | － | － |
-
-Opera（`com.opera.browser`、Beta・GX・Mini を含む）は `CustomTabsService` を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
-
-## Chrome での確認結果
-
-API 37 のエミュレータ上の Chrome で確認した結果です。ブラウザやバージョンが違うと結果も変わることがあります。
-
-| 機能 | 結果 |
-|---|---|
-| 配色・タイトル・閉じるアイコン・共有ボタン | 反映される |
-| `setCloseButtonPosition(END)` | 閉じるボタンが右端に、メニューボタンが左端に移る |
-| `setCloseButtonEnabled(false)` | 閉じるボタンが消える |
-| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く |
-| `setBookmarksButtonEnabled(false)` / `setDownloadButtonEnabled(false)` | メニュー上段のブックマーク・ダウンロードアイコンが消える |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in Chrome browser」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用の配色が使われる（ページ本体の配色はサイト次第） |
-| `setSecondaryToolbarViews` | 表示され、押した View の ID が届く |
-| `setSecondaryToolbarColor` | 反映されない（背景が白のまま） |
-| `setSecondaryToolbarSwipeUpGesture` | 下部ツールバーを上にスワイプすると PendingIntent が届く（URL などは付かない） |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が追加され、押すとリンクのテキストと URL が届く |
-| 下部シート + `setBackgroundInteractionEnabled(true)` | シートを開いたまま裏のアプリを操作できる |
-| セッションなしで下部シートを指定 | Partial にならず全画面で開く |
-| サイドシート | 縦向きのスマートフォンでは、ブレークポイントを 320dp に下げても下部シートになる。横向き（約 914dp）ではサイドシートになる |
-| `setEphemeralBrowsingEnabled(true)` | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
-| `setShareIdentityEnabled` / `setInstantAppsEnabled` / `setSendToExternalDefaultHandlerEnabled` / `setInitialNavigationAllowedToLeaveBrowser` / `setTranslateLocale` / `setNetwork` | 指定しても問題なく開くが、見た目での違いは確認できていない |
-
-ブラウザ選択は、実機（Pixel 10a）で Chrome と Firefox Focus を切り替えて確認しました。選んだブラウザに接続し直し、そのブラウザの Custom Tab で開きます。
-
-## Firefox での確認結果
-
-同じエミュレータに Firefox 161.0.1 を入れ、プリセットごとに確認した結果です。
-
-| 機能 | 結果 |
-|---|---|
-| ツールバー色・タイトル・閉じるアイコン | 反映される |
-| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
-| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
-| `setBookmarksButtonEnabled(false)` | メニューの「Bookmark page」は残る |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in Firefox」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
-| `setSecondaryToolbarViews` | 表示されない |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
-| 下部シート | Partial にならず全画面で開く |
-| サイドシート | 横向き（約 914dp）でもサイドシートにならず全画面で開く |
-| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
-| `CustomTabsCallback.onNavigationEvent` | 届かない（接続とセッション作成はできる） |
-
-## Firefox Focus での確認結果
-
-Pixel 10a の Firefox Focus で、プリセットごとに確認した結果です。端末は開発者オプションの「アクティビティを保持しない」が ON の状態です。
-
-| 機能 | 結果 |
-|---|---|
-| ツールバー色・タイトル・閉じるアイコン・共有ボタン | 反映される |
-| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
-| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く。メニュー項目はメニュー最下部に並ぶ |
-| `setBookmarksButtonEnabled` / `setDownloadButtonEnabled` | Focus のメニューにはもともとブックマーク・ダウンロードがない |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Firefox Focus で開く」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われる |
-| `setSecondaryToolbarViews` | 表示されない |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
-| 下部シート・サイドシート | 横向き（約 914dp）でも Partial にならず全画面で開く |
-| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない（Focus はもともと履歴を残さない） |
-| `CustomTabsCallback.onNavigationEvent` | 未確認（「アクティビティを保持しない」によって Custom Tab を開いた時点で ViewModel ごと接続が切れるため） |
-
-## DuckDuckGo での確認結果
-
-Pixel 10a の DuckDuckGo で、プリセットごとに確認した結果です。
-
-| 機能 | 結果 |
-|---|---|
-| ツールバー色 | 反映される |
-| タイトル・閉じるアイコン | 変わらない |
-| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
-| `setActionButton` / `addMenuItem` | どちらも出ない |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in DuckDuckGo」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われない |
-| `setSecondaryToolbarViews` | 表示されない |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
-| 下部シート・サイドシート | 横向きでも Partial にならず全画面で開く |
-| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
-
-## Edge・Brave・Vivaldi・Samsung Internet・Y!ブラウザーでの確認結果
-
-Pixel 10a で、プリセットごとに確認した結果です（○ 反映される、△ 一部、× 反映されない、－ 該当なし、? 未確認）。
-
-| 機能 | Edge | Brave | Vivaldi | Samsung Internet | Y!ブラウザー |
-|---|---|---|---|---|---|
-| ツールバー色 | × | ○ | ○ | × | ○ |
-| タイトル | ○ | ○ | ○ | ○ | ○ |
-| 閉じるアイコンの差し替え | × | ○ | ○ | ○ | × |
-| `setCloseButtonPosition(END)` | ○ | ○ | ○ | ○ | × |
-| `setActionButton` | × | ○ | ○ | ○ | × |
-| `addMenuItem` | ○ | ○ | ○ | ○ | × |
-| `setBookmarksButtonEnabled(false)` / `setDownloadButtonEnabled(false)` | ×（☆ も ↓ も残る） | △（☆ は消え、↓ は残る） | △（☆ は消え、↓ は残る） | ×（「ブックマークに追加」が残る） | － |
-| `setOpenInBrowserButtonState(OFF)` | × | × | × | × | × |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | × | ○ | ○ | × | × |
-| `setSecondaryToolbarViews` | ○ | ○ | ○ | ○ | ×（Y!ブラウザーの検索バーが出る） |
-| `addCustomContentAction`（リンク） | ○ | ○ | ○ | × | × |
-| 下部シート | ○ | ○ | ○ | ○ | × |
-| サイドシート（横向き） | ○ | ○ | ○ | ○ | × |
-| `setEphemeralBrowsingEnabled(true)` | ○ | ○ | ○ | × | × |
-| `CustomTabsCallback.onNavigationEvent` | ○ | ○ | ○ | ○ | × |
-
-- Chromium ベースの Brave と Vivaldi は、Chrome とほぼ同じ結果です。
-- Edge・Samsung Internet はツールバー色を反映しないため、ダーク配色の指定も見た目に出ません。
-- Y!ブラウザーは、ツールバー色とタイトル以外ほとんど反映しません。
-- `setOpenInBrowserButtonState(OFF)` は、確かめたどのブラウザでもメニューの「〜で開く」を消しませんでした。
+- ほぼすべての機能が反映されるのは Chrome と、Chromium ベースの Brave・Vivaldi です。
+- `setOpenInBrowserButtonState(OFF)` は、どのブラウザでも効きませんでした。
+- Opera は `CustomTabsService` を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
 
 ## 実装上の注意
 
@@ -229,10 +113,7 @@ Pixel 10a で、プリセットごとに確認した結果です（○ 反映さ
 - **選択内容は SavedStateHandle にも保存する。** Custom Tab の表示中は呼び出し元の Activity がバックグラウンドになり、「アクティビティを保持しない」やメモリ不足で破棄されることがあります。ViewModel だけに持たせると、戻ったときに選んだブラウザや設定が初期値に戻ります。
 - **Partial Custom Tab にはセッションが必要。** ブラウザへの接続前やセッションなしで開くと全画面になります。
 - **`CustomTabsCallback` は Binder スレッドから呼ばれる。** UI を更新する前にメインスレッドへ切り替えています。
-- **Chrome は Custom Tab のツールバーで、閉じるボタンの右に最小化ボタン（∨、「タブを最小化」）を表示する。** 押すとタブが PiP（小窓）になります。
-  - アプリから消す API はありません。androidx.browser 1.10.0 にも、Chrome が読む Intent extra にも、最小化に関するものは見当たりませんでした。
-  - 下部シート・サイドシートで開いたときは表示されません。
-  - Edge も同じ位置に最小化ボタンを表示します。
+- **Chrome・Edge の最小化ボタン（∨）は消せない。** アプリから消す API はなく、下部シート・サイドシートで開いたときだけ表示されません（[Chrome での確認結果](docs/chrome.md#最小化ボタン)）。
 
 ## 参考
 
