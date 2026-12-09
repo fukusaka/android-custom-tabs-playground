@@ -29,7 +29,7 @@
 
 ## 宣言している機能
 
-Pixel 10a（Android API 37）に入れたブラウザについて、[`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService) を持つか（ブラウザ選択に出るか）と、intent-filter に宣言しているカテゴリを調べた結果です。「宣言」は目安で、宣言がなくても動く機能があります（Firefox は何も宣言していませんが、配色の指定は反映されます）。
+Pixel 10a（Android API 37）に入れたブラウザについて、[`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService) を持つか（ブラウザ選択に出るか）と、intent-filter に宣言しているカテゴリを調べた結果です。宣言は目安で、実際の動きとずれることがあります（[宣言と実際の動きがずれる理由](#宣言と実際の動きがずれる理由)）。
 
 | ブラウザ | パッケージ名 | 履歴を残さない | ネットワーク指定 | Auth Tab | 配色 | ナビゲーションバー色 | TWA | TWA 全画面 | Web Share Target |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,3 +44,11 @@ Pixel 10a（Android API 37）に入れたブラウザについて、[`CustomTabs
 | Firefox Focus（Nightly・Klar も同じ） | `org.mozilla.focus` | － | － | － | － | － | － | － | － |
 
 Opera（`com.opera.browser`、Beta・GX・Mini を含む）は [`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService) を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
+
+### 宣言と実際の動きがずれる理由
+
+- **カテゴリは、ブラウザが自分でマニフェストに書き足すものです。** 実装とは結びついていないため、対応していても書かないことも、対応していないのに書くこともできます。
+- **カテゴリは Chrome の機能と一緒に作られてきました。** Chrome チームが機能と同時に androidx.browser にカテゴリを足し、Chromium のマニフェストにも宣言を書きます。Edge・Brave・Vivaldi は Chromium のマニフェストを受け継ぐため、すべてを宣言しています。Edge がツールバー色を反映しないのに配色を宣言しているのはこのためです。
+- **Firefox は別に作られた実装で、カテゴリを 1 つも宣言していません。** [マニフェスト](https://github.com/mozilla-firefox/firefox/blob/20b94d9178a23d6aca2ba864e2e2f2991b234c3a/mobile/android/fenix/app/src/main/AndroidManifest.xml#L773-L780)のサービス（`org.mozilla.fenix.customtabs.CustomTabsService`）にはアクションしか書かれていませんが、ツールバー色やダーク配色の extra は読んで反映します。Mozilla がわざと書いていないのかは分かりません。
+
+そのため、[`isEphemeralBrowsingSupported`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#isEphemeralBrowsingSupported(android.content.Context,java.lang.String)) などの問い合わせは目安にしかなりません。Firefox の配色のように「対応していない」と出ても動くものや、Edge の配色のように「対応している」と出ても反映されないものがあります。実際に動くかは、開いて確かめる必要があります。
