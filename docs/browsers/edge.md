@@ -21,7 +21,11 @@ Pixel 10a（Android API 37）の Edge で、プリセットごとに確認した
 | サイドシート | 横向きでサイドシートになる（縦向きでは下部シート） |
 | [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | スクリーンショットが禁止される |
 | [`CustomTabsCallback.onNavigationEvent`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsCallback#onNavigationEvent(int,android.os.Bundle)) | 届く |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（カスタムスキームで戻る） | Auth Tab で開き、`RESULT_OK` とリダイレクト先の URL が返る |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | `assetlinks.json` を置いていないため `RESULT_VERIFICATION_FAILED` が返る（所有を確認できたときは未確認） |
 
 ## 最小化ボタン
 
 Chrome と同じく、閉じるボタンの右に最小化ボタンが表示されます。アプリから消す API はありません。
+
+Auth Tab の 2 行は Pixel 10a（Android API 37）で確認しました。

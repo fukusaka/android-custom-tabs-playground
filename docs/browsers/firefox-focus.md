@@ -17,3 +17,7 @@ Pixel 10a の Firefox Focus で、プリセットごとに確認した結果で�
 | 下部シート・サイドシート | 横向き（約 914dp）でも Partial にならず全画面で開く |
 | [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | 通常どおり開き、スクリーンショットも禁止されない（Focus はもともと履歴を残さない） |
 | [`CustomTabsCallback.onNavigationEvent`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsCallback#onNavigationEvent(int,android.os.Bundle)) | 未確認（「アクティビティを保持しない」によって Custom Tab を開いた時点で ViewModel ごと接続が切れるため） |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（カスタムスキームで戻る） | 通常の Custom Tab で開き、アプリの intent-filter で戻る。Auth Tab の結果は `RESULT_CANCELED`。アプリで開くかの確認が出る |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | 通常の Custom Tab で開き、リダイレクト先のページをそのまま表示する |
+
+Auth Tab の 2 行は Pixel 10a（Android API 37）で確認しました。

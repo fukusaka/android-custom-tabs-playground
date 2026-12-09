@@ -16,3 +16,7 @@ Pixel 10a の DuckDuckGo で、プリセットごとに確認した結果です�
 | [`addCustomContentAction`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#addCustomContentAction(androidx.browser.customtabs.CustomContentAction))（リンク） | リンク長押しメニューに項目が出ない |
 | 下部シート・サイドシート | 横向きでも Partial にならず全画面で開く |
 | [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | 通常どおり開き、スクリーンショットも禁止されない |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（カスタムスキームで戻る） | ページを読み込まず、クエリのカスタムスキームの値（`com.example.customtabs`）をホスト名として開こうとする |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | 通常の Custom Tab で開き、リダイレクト先のページをそのまま表示する |
+
+Auth Tab の 2 行は Pixel 10a（Android API 37）で確認しました。
