@@ -35,7 +35,7 @@ enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
     NAVIGATION_EVENT("ページ遷移の通知（onNavigationEvent）", Preset.SIMPLE.options),
 }
 
-/** このサンプルで実際に開いて確かめた結果。docs/ の確認結果と同じ内容。 */
+/** このサンプルで実際に開いて確かめた結果。docs/browsers/ の確認結果と同じ内容。 */
 object ObservedSupport {
 
     fun of(packageName: String?): ObservedResults? = results.firstOrNull { packageName in it.packages }?.results

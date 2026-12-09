@@ -41,7 +41,7 @@
 メイン画面の「このブラウザの対応状況」で、選んでいるブラウザの対応状況を一覧にします。
 
 - **ブラウザに問い合わせた結果**：`CustomTabsClient.isEphemeralBrowsingSupported` / `isSetNetworkSupported` / `isAuthTabSupported` と、`CustomTabsService` の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
-- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、[docs/](docs/README.md) の確認結果を表示します。派生版（Chrome Beta や Firefox Nightly など）には安定版の結果を当てはめ、その旨を表示します。確かめていないブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
+- **このサンプルで確かめた結果**：問い合わせでは分からない機能について、[docs/browsers/](docs/browsers/README.md) の確認結果を表示します。派生版（Chrome Beta や Firefox Nightly など）には安定版の結果を当てはめ、その旨を表示します。確かめていないブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
 ### イベントログ
 
@@ -98,7 +98,7 @@ Android SDK（compileSdk 37）が必要です。`local.properties` に `sdk.dir`
 
 ## ブラウザごとの確認結果
 
-Chrome・Brave・Vivaldi・Edge・Samsung Internet・Firefox・Firefox Focus・DuckDuckGo・Y!ブラウザーで確かめた結果は [docs/](docs/README.md) にまとめています。
+Chrome・Brave・Vivaldi・Edge・Samsung Internet・Firefox・Firefox Focus・DuckDuckGo・Y!ブラウザーで確かめた結果は [docs/browsers/](docs/browsers/README.md) にまとめています。
 
 - ほぼすべての機能が反映されるのは Chrome と、Chromium ベースの Brave・Vivaldi です。
 - `setOpenInBrowserButtonState(OFF)` は、どのブラウザでも効きませんでした。
