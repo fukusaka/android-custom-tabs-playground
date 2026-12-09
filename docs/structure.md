@@ -19,5 +19,5 @@ app/src/main/java/com/example/customtabs/
 
 `AndroidManifest.xml` では、次の2つを宣言しています。
 
-- `<queries>` で `CustomTabsService`：Android 11 以降のパッケージ可視性制限下でも対応ブラウザを一覧にするため
-- `ACCESS_NETWORK_STATE`：`setNetwork` に渡す現在のネットワークを取得するため
+- [`<queries>`](https://developer.android.com/guide/topics/manifest/queries-element) で [`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService)：Android 11 以降のパッケージ可視性制限下でも対応ブラウザを一覧にするため
+- [`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE)：[`setNetwork`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setNetwork(android.net.Network)) に渡す現在のネットワークを取得するため

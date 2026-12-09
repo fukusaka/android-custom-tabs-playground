@@ -1,11 +1,11 @@
 # Custom Tabs Playground
 
-[Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)（`androidx.browser`）のカスタマイズを試せるサンプルアプリです。UI は Jetpack Compose で実装しています。
+[Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)（[`androidx.browser`](https://developer.android.com/jetpack/androidx/releases/browser)）のカスタマイズを試せるサンプルアプリです。UI は Jetpack Compose で実装しています。
 
 ## 機能
 
 - Custom Tabs 対応ブラウザを選んで開く
-- `CustomTabsIntent.Builder` のパラメーターを 1 つずつ選んで開く、プリセットで開く
+- [`CustomTabsIntent.Builder`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder) のパラメーターを 1 つずつ選んで開く、プリセットで開く
 - 選んだブラウザの対応状況（宣言している機能と、このサンプルで確かめた結果）を見て、機能ごとに試す
 - ナビゲーションイベントや、アクションボタン・メニューなどの操作をイベントログで見る
 
@@ -41,8 +41,8 @@ Android SDK（compileSdk 37）が必要です。`local.properties` に `sdk.dir`
 Chrome・Brave・Vivaldi・Edge・Samsung Internet・Firefox・Firefox Focus・DuckDuckGo・Y!ブラウザーで確かめた結果は [docs/browsers/](docs/browsers/README.md) にまとめています。
 
 - ほぼすべての機能が反映されるのは Chrome と、Chromium ベースの Brave・Vivaldi です。
-- `setOpenInBrowserButtonState(OFF)` は、どのブラウザでも効きませんでした。
-- Opera は `CustomTabsService` を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
+- [`setOpenInBrowserButtonState(OFF)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setOpenInBrowserButtonState(int)) は、どのブラウザでも効きませんでした。
+- Opera は [`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService) を持たないため、Custom Tabs 対応ブラウザとして一覧に出ません。
 
 ## 参考
 

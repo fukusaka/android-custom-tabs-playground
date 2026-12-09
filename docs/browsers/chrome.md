@@ -7,21 +7,21 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | 機能 | 結果 |
 |---|---|
 | 配色・タイトル・閉じるアイコン・共有ボタン | 反映される |
-| `setCloseButtonPosition(END)` | 閉じるボタンが右端に、メニューボタンが左端に移る |
-| `setCloseButtonEnabled(false)` | 閉じるボタンが消える |
-| `setActionButton` / `addMenuItem` | 表示され、押すと URL 付きで PendingIntent が届く |
-| `setBookmarksButtonEnabled(false)` / `setDownloadButtonEnabled(false)` | メニュー上段のブックマーク・ダウンロードアイコンが消える |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in Chrome browser」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用の配色が使われる（ページ本体の配色はサイト次第） |
-| `setSecondaryToolbarViews` | 表示され、押した View の ID が届く |
-| `setSecondaryToolbarColor` | 反映されない（背景が白のまま） |
-| `setSecondaryToolbarSwipeUpGesture` | 下部ツールバーを上にスワイプすると PendingIntent が届く（URL などは付かない） |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が追加され、押すとリンクのテキストと URL が届く |
-| 下部シート + `setBackgroundInteractionEnabled(true)` | シートを開いたまま裏のアプリを操作できる |
+| [`setCloseButtonPosition(END)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setCloseButtonPosition(int)) | 閉じるボタンが右端に、メニューボタンが左端に移る |
+| [`setCloseButtonEnabled(false)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setCloseButtonEnabled(boolean)) | 閉じるボタンが消える |
+| [`setActionButton`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setActionButton(android.graphics.Bitmap,java.lang.String,android.app.PendingIntent)) / [`addMenuItem`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#addMenuItem(java.lang.String,android.app.PendingIntent)) | 表示され、押すと URL 付きで PendingIntent が届く |
+| [`setBookmarksButtonEnabled(false)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setBookmarksButtonEnabled(boolean)) / [`setDownloadButtonEnabled(false)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setDownloadButtonEnabled(boolean)) | メニュー上段のブックマーク・ダウンロードアイコンが消える |
+| [`setOpenInBrowserButtonState(OFF)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setOpenInBrowserButtonState(int)) | メニューの「Open in Chrome browser」は残る |
+| [`setColorScheme(DARK)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setColorScheme(int)) + [`setColorSchemeParams`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setColorSchemeParams(int,androidx.browser.customtabs.CustomTabColorSchemeParams)) | ダーク用の配色が使われる（ページ本体の配色はサイト次第） |
+| [`setSecondaryToolbarViews`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setSecondaryToolbarViews(android.widget.RemoteViews,int%5B%5D,android.app.PendingIntent)) | 表示され、押した View の ID が届く |
+| [`setSecondaryToolbarColor`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabColorSchemeParams.Builder#setSecondaryToolbarColor(int)) | 反映されない（背景が白のまま） |
+| [`setSecondaryToolbarSwipeUpGesture`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setSecondaryToolbarSwipeUpGesture(android.app.PendingIntent)) | 下部ツールバーを上にスワイプすると PendingIntent が届く（URL などは付かない） |
+| [`addCustomContentAction`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#addCustomContentAction(androidx.browser.customtabs.CustomContentAction))（リンク） | リンク長押しメニューに項目が追加され、押すとリンクのテキストと URL が届く |
+| 下部シート + [`setBackgroundInteractionEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setBackgroundInteractionEnabled(boolean)) | シートを開いたまま裏のアプリを操作できる |
 | セッションなしで下部シートを指定 | Partial にならず全画面で開く |
 | サイドシート | 縦向きのスマートフォンでは、ブレークポイントを 320dp に下げても下部シートになる。横向き（約 914dp）ではサイドシートになる |
-| `setEphemeralBrowsingEnabled(true)` | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
-| `setShareIdentityEnabled` / `setInstantAppsEnabled` / `setSendToExternalDefaultHandlerEnabled` / `setInitialNavigationAllowedToLeaveBrowser` / `setTranslateLocale` / `setNetwork` | 指定しても問題なく開くが、見た目での違いは確認できていない |
+| [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
+| [`setShareIdentityEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setShareIdentityEnabled(boolean)) / [`setInstantAppsEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setInstantAppsEnabled(boolean)) / [`setSendToExternalDefaultHandlerEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setSendToExternalDefaultHandlerEnabled(boolean)) / [`setInitialNavigationAllowedToLeaveBrowser`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setInitialNavigationAllowedToLeaveBrowser(boolean)) / [`setTranslateLocale`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setTranslateLocale(java.util.Locale)) / [`setNetwork`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setNetwork(android.net.Network)) | 指定しても問題なく開くが、見た目での違いは確認できていない |
 
 ## 最小化ボタン
 

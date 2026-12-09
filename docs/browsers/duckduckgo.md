@@ -8,11 +8,11 @@ Pixel 10a の DuckDuckGo で、プリセットごとに確認した結果です�
 |---|---|
 | ツールバー色 | 反映される |
 | タイトル・閉じるアイコン | 変わらない |
-| `setCloseButtonPosition(END)` | 閉じるボタンは左端のまま |
-| `setActionButton` / `addMenuItem` | どちらも出ない |
-| `setOpenInBrowserButtonState(OFF)` | メニューの「Open in DuckDuckGo」は残る |
-| `setColorScheme(DARK)` + `setColorSchemeParams` | ダーク用のツールバー色が使われない |
-| `setSecondaryToolbarViews` | 表示されない |
-| `addCustomContentAction`（リンク） | リンク長押しメニューに項目が出ない |
+| [`setCloseButtonPosition(END)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setCloseButtonPosition(int)) | 閉じるボタンは左端のまま |
+| [`setActionButton`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setActionButton(android.graphics.Bitmap,java.lang.String,android.app.PendingIntent)) / [`addMenuItem`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#addMenuItem(java.lang.String,android.app.PendingIntent)) | どちらも出ない |
+| [`setOpenInBrowserButtonState(OFF)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setOpenInBrowserButtonState(int)) | メニューの「Open in DuckDuckGo」は残る |
+| [`setColorScheme(DARK)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setColorScheme(int)) + [`setColorSchemeParams`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setColorSchemeParams(int,androidx.browser.customtabs.CustomTabColorSchemeParams)) | ダーク用のツールバー色が使われない |
+| [`setSecondaryToolbarViews`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setSecondaryToolbarViews(android.widget.RemoteViews,int%5B%5D,android.app.PendingIntent)) | 表示されない |
+| [`addCustomContentAction`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#addCustomContentAction(androidx.browser.customtabs.CustomContentAction))（リンク） | リンク長押しメニューに項目が出ない |
 | 下部シート・サイドシート | 横向きでも Partial にならず全画面で開く |
-| `setEphemeralBrowsingEnabled(true)` | 通常どおり開き、スクリーンショットも禁止されない |
+| [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | 通常どおり開き、スクリーンショットも禁止されない |
