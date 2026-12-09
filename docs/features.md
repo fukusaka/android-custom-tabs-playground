@@ -39,6 +39,12 @@
 - **ブラウザに問い合わせた結果**：[`CustomTabsClient.isEphemeralBrowsingSupported`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#isEphemeralBrowsingSupported(android.content.Context,java.lang.String)) / [`isSetNetworkSupported`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#isSetNetworkSupported(android.content.Context,java.lang.String)) / [`isAuthTabSupported`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#isAuthTabSupported(android.content.Context,java.lang.String)) と、[`CustomTabsService`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsService) の intent-filter に宣言されたカテゴリ（配色・ナビゲーションバーの色・Trusted Web Activity・Web Share Target）を調べます。宣言は目安で、Firefox は何も宣言していなくても配色の指定が反映されます。
 - **このサンプルで確かめた結果**：問い合わせでは分からない機能について、[ブラウザごとの確認結果](browsers/README.md)を表示します。派生版（Chrome Beta や Firefox Nightly など）には安定版の結果を当てはめ、その旨を表示します。確かめていないブラウザは「未確認」になります。各行の「試す」で、その機能だけを設定して開けます。
 
+一覧の下のリンクから、そのブラウザの確認結果のページを開けます。
+
+## ドキュメント
+
+メイン画面の「ドキュメント」から、README と[ブラウザごとの確認結果](browsers/README.md)を開けます。アプリに同梱せず、GitHub 上の最新版を選んでいるブラウザの Custom Tab で開きます。
+
 ## イベントログ
 
 メイン画面の下部に、次のものを新しい順に表示します。
