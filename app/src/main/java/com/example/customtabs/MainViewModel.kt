@@ -2,6 +2,8 @@ package com.example.customtabs
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
+import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -58,6 +60,10 @@ class MainViewModel(
     /** アニメーション指定に ActivityOptions を使うため、Activity の Context を受け取る。 */
     fun launch(activity: Context, options: CustomTabOptions) {
         CustomTabLauncher.launch(activity, url.toUri(), options, selectedBrowser, connector.session)
+    }
+
+    fun launchAuth(launcher: ActivityResultLauncher<Intent>, redirect: AuthRedirect) {
+        AuthTab.launch(launcher, redirect, selectedBrowser)
     }
 
     fun openDoc(activity: Context, docUrl: String) {

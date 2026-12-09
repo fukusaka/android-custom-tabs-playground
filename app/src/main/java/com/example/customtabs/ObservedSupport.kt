@@ -17,8 +17,13 @@ data class ObservedResults(
     val observations: Map<Feature, Observation>,
 )
 
-/** 問い合わせ API では分からない機能。[tryOptions] はその機能を試すための設定。 */
-enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
+sealed interface Trial {
+    data class Tab(val options: CustomTabOptions) : Trial
+    data class Auth(val redirect: AuthRedirect) : Trial
+}
+
+/** 問い合わせ API では分からない機能。[trial] はその機能を試すための開き方。 */
+enum class Feature(val label: String, val trial: Trial) {
     TOOLBAR("ツールバー色・タイトル・閉じるアイコン", Preset.CUSTOMIZED.options),
     CLOSE_BUTTON_END("閉じるボタンを右端に置く", CustomTabOptions(closeButtonPosition = CloseButtonPosition.END)),
     ACTION_AND_MENU("アクションボタン・メニュー項目", CustomTabOptions(actionButton = true, menuItem = true)),
@@ -37,12 +42,23 @@ enum class Feature(val label: String, val tryOptions: CustomTabOptions) {
     SIDE_SHEET("サイドシート", Preset.SIDE_SHEET.options),
     EPHEMERAL("履歴を残さない（スクリーンショット禁止）", Preset.EPHEMERAL.options),
     NAVIGATION_EVENT("ページ遷移の通知（onNavigationEvent）", Preset.SIMPLE.options),
+    AUTH_TAB_SCHEME("Auth Tab（カスタムスキームで戻る）", Trial.Auth(AuthRedirect.CUSTOM_SCHEME)),
+    AUTH_TAB_HTTPS("Auth Tab（https で戻る）", Trial.Auth(AuthRedirect.HTTPS)),
+    ;
+
+    constructor(label: String, options: CustomTabOptions) : this(label, Trial.Tab(options))
 }
 
 /** このサンプルで実際に開いて確かめた結果。docs/browsers/ の確認結果と同じ内容。 */
 object ObservedSupport {
 
     fun of(packageName: String?): ObservedResults? = results.firstOrNull { packageName in it.packages }?.results
+
+    private const val AUTH_FALLBACK = "通常の Custom Tab で開き、アプリの intent-filter で戻る"
+    private val AUTH_HTTPS_UNVERIFIED =
+        Observation(Outcome.UNTESTED, "assetlinks.json を置いていないため、RESULT_VERIFICATION_FAILED になるところまで確認")
+    private val AUTH_HTTPS_NOT_CAPTURED =
+        Observation(Outcome.IGNORED, "通常の Custom Tab で開き、リダイレクト先のページをそのまま表示する")
 
     private val CHROME = mapOf(
         Feature.TOOLBAR to Observation(Outcome.WORKS),
@@ -57,6 +73,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ。縦向きでは下部シートになる"),
         Feature.EPHEMERAL to Observation(Outcome.WORKS),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_UNVERIFIED,
     )
 
     private val FIREFOX = mapOf(
@@ -72,6 +90,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
         Feature.NAVIGATION_EVENT to Observation(Outcome.IGNORED, "届かない"),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.IGNORED, AUTH_FALLBACK),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_NOT_CAPTURED,
     )
 
     private val FOCUS = mapOf(
@@ -87,6 +107,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる。もともと履歴は残らない"),
         Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.IGNORED, "$AUTH_FALLBACK。アプリで開くかの確認が出る"),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_NOT_CAPTURED,
     )
 
     private val DUCKDUCKGO = mapOf(
@@ -102,6 +124,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
         Feature.NAVIGATION_EVENT to Observation(Outcome.UNTESTED),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.IGNORED, "クエリにカスタムスキームの URL を含むページを開けない"),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_NOT_CAPTURED,
     )
 
     private val EDGE = mapOf(
@@ -117,6 +141,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
         Feature.EPHEMERAL to Observation(Outcome.WORKS),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_UNVERIFIED,
     )
 
     private val BRAVE = mapOf(
@@ -132,6 +158,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
         Feature.EPHEMERAL to Observation(Outcome.WORKS),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_UNVERIFIED,
     )
 
     private val VIVALDI = mapOf(
@@ -147,6 +175,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
         Feature.EPHEMERAL to Observation(Outcome.WORKS),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_UNVERIFIED,
     )
 
     private val SAMSUNG = mapOf(
@@ -162,6 +192,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.WORKS, "横向きのみ"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.IGNORED, AUTH_FALLBACK),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_NOT_CAPTURED,
     )
 
     private val YAHOO = mapOf(
@@ -177,6 +209,8 @@ object ObservedSupport {
         Feature.SIDE_SHEET to Observation(Outcome.IGNORED, "横向きでも全画面で開く"),
         Feature.EPHEMERAL to Observation(Outcome.IGNORED, "スクリーンショットを撮れる"),
         Feature.NAVIGATION_EVENT to Observation(Outcome.IGNORED, "届かない"),
+        Feature.AUTH_TAB_SCHEME to Observation(Outcome.IGNORED, AUTH_FALLBACK),
+        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_NOT_CAPTURED,
     )
 
     private class Family(val packages: Set<String>, val results: ObservedResults)

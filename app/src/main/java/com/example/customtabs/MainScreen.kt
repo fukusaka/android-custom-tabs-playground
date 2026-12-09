@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 fun MainScreen(
     viewModel: MainViewModel,
     onLaunch: (CustomTabOptions) -> Unit,
+    onLaunchAuth: (AuthRedirect) -> Unit,
     onOpenDoc: (String) -> Unit,
 ) {
     Scaffold { padding ->
@@ -103,6 +104,11 @@ fun MainScreen(
             Preset.entries.forEach { preset ->
                 Button(onClick = { onLaunch(preset.options) }, modifier = Modifier.fillMaxWidth()) {
                     Text("${preset.label}で開く")
+                }
+            }
+            AuthRedirect.entries.forEach { redirect ->
+                OutlinedButton(onClick = { onLaunchAuth(redirect) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Auth Tab で開く（${redirect.label}で戻る）")
                 }
             }
 

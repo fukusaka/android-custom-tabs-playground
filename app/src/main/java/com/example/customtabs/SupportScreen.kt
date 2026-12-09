@@ -28,7 +28,7 @@ fun SupportScreen(
     browser: Browser?,
     capabilities: List<Capability>,
     observed: ObservedResults?,
-    onTry: (CustomTabOptions) -> Unit,
+    onTry: (Trial) -> Unit,
     onOpenDoc: (String) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -94,7 +94,7 @@ fun SupportScreen(
                             Text(observation.note, style = MaterialTheme.typography.bodySmall)
                         }
                     }
-                    TextButton(onClick = { onTry(feature.tryOptions) }) { Text("試す") }
+                    TextButton(onClick = { onTry(feature.trial) }) { Text("試す") }
                 }
             }
             if (observed != null) {
