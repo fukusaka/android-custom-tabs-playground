@@ -1,4 +1,4 @@
-# Custom Tabs Sample
+# Custom Tabs Playground
 
 [Android Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs)（`androidx.browser`）のカスタマイズを試せるサンプルアプリです。UI は Jetpack Compose で実装しています。
 
