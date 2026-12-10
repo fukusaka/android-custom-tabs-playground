@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.customtabs",
+      "sha256_cert_fingerprints": [
+        "43:C8:FC:B3:55:AF:14:88:98:02:6B:67:B2:E0:3A:9F:54:6C:7B:6F:EF:75:9E:FF:3A:6D:17:9A:A6:92:14:16"
+      ]
+    }
+  }
+]
