@@ -23,7 +23,7 @@ API 37 のエミュレータ上の Chrome で確認した結果です。ブラ�
 | [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | シークレット相当で開き、スクリーンショットが禁止される（真っ黒に写る） |
 | [`setShareIdentityEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setShareIdentityEnabled(boolean)) / [`setInstantAppsEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setInstantAppsEnabled(boolean)) / [`setSendToExternalDefaultHandlerEnabled`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setSendToExternalDefaultHandlerEnabled(boolean)) / [`setInitialNavigationAllowedToLeaveBrowser`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setInitialNavigationAllowedToLeaveBrowser(boolean)) / [`setTranslateLocale`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setTranslateLocale(java.util.Locale)) / [`setNetwork`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setNetwork(android.net.Network)) | 指定しても問題なく開くが、見た目での違いは確認できていない |
 | [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（カスタムスキームで戻る） | Auth Tab で開き、`RESULT_OK` とリダイレクト先の URL が返る |
-| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | `assetlinks.json` を置いていないため `RESULT_VERIFICATION_FAILED` が返る（所有を確認できたときは未確認） |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | 戻り先のホストに `assetlinks.json` を置くと `RESULT_OK` と戻り先の URL が返る。置いていないと `RESULT_VERIFICATION_FAILED` が返る |
 
 ## 最小化ボタン
 
@@ -32,4 +32,4 @@ Custom Tab のツールバーで、閉じるボタンの右に最小化ボタン
 - アプリから消す API はありません。androidx.browser 1.10.0 にも、Chrome が読む Intent extra にも、最小化に関するものは見当たりませんでした。
 - 下部シート・サイドシートで開いたときは表示されません。
 
-Auth Tab の 2 行は Pixel 10a（Android API 37）で確認しました。
+Auth Tab の 2 行は Pixel 10a（Android API 37）で確認しました。https で戻って `RESULT_OK` になることは、Chrome 149（Pixel 8a エミュレーター、Android API 35）で `assetlinks.json` を置いた Cloudflare Pages を使って確認しました。

@@ -20,7 +20,7 @@
 | [`setEphemeralBrowsingEnabled(true)`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setEphemeralBrowsingEnabled(boolean)) | ○ | ○ | ○ | ○ | × | × | × | × | × |
 | [`CustomTabsCallback.onNavigationEvent`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsCallback#onNavigationEvent(int,android.os.Bundle)) | ○ | ○ | ○ | ○ | ○ | × | ? | ? | × |
 | [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（カスタムスキームで戻る） | ○ | ○ | ○ | ○ | × | × | × | × | × |
-| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | ? | ? | ? | ? | × | × | × | × | × |
+| [`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent)（https で戻る） | ○ | ? | ? | ? | × | × | × | × | × |
 
 - Chromium ベースの Brave と Vivaldi は、Chrome とほぼ同じ結果です。
 - Edge・Samsung Internet はツールバー色を反映しないため、ダーク配色の指定も見た目に出ません。
@@ -32,12 +32,12 @@
 
 ## Auth Tab
 
-Pixel 10a（Android API 37）で、[`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent) を使ってログイン役のページ（[`docs/auth/`](../auth/)）を開き、「ログインする」を押したときと、閉じたときの結果を確かめました。ページは `redirect_uri` に渡した URL へ `code` を付けて移るだけです。
+Pixel 10a（Android API 37）で、[`AuthTabIntent`](https://developer.android.com/reference/androidx/browser/auth/AuthTabIntent) を使ってログイン役のページ（[`web/auth/`](../../web/auth/)）を開き、「ログインする」を押したときと、閉じたときの結果を確かめました。ページは `redirect_uri` に渡した URL へ `code` を付けて移るだけです。
 
 - **対応しているブラウザ**（Chrome 158・Edge 158・Brave 1.100・Vivaldi 8.3）：共有や最小化のボタンがない Auth Tab の画面で開きます。カスタムスキームへ移ると Auth Tab が閉じ、`RESULT_OK` とリダイレクト先の URL が返ります。
 - **対応していないブラウザ**（Firefox・Firefox Focus・Samsung Internet・Y!ブラウザー）：通常の Custom Tab として開き、結果は返りません。カスタムスキームへ移ると、アプリの intent-filter（`AuthRedirectActivity`）がリダイレクトを受けます。Firefox Focus だけは、アプリで開くかの確認が出ます。Custom Tab が閉じたあと、`RESULT_CANCELED` が届きます。
 - **DuckDuckGo**：クエリにカスタムスキームの URL（`redirect_uri=com.example.customtabs://callback`）を含むページを開こうとすると、ページを読み込まずに `com.example.customtabs` をホスト名として開こうとします。Auth Tab かどうかに関係なく、通常の表示でも同じです。
-- **https で戻る場合**：戻り先のホスト（`fukusaka.github.io`）に `assetlinks.json` を置いていないため、対応しているブラウザでは `RESULT_VERIFICATION_FAILED` が返ります。所有を確認できたときの動きはまだ確かめていません。対応していないブラウザでは、リダイレクト先のページをそのまま表示します。
+- **https で戻る場合**：戻り先のホストに `assetlinks.json` がないと、対応しているブラウザでは `RESULT_VERIFICATION_FAILED` が返ります（`fukusaka.github.io` で確認）。`assetlinks.json` を置いた Cloudflare Pages（`android-custom-tabs-playground.pages.dev`）では、Chrome 149（Pixel 8a エミュレーター、Android API 35）で `RESULT_OK` と戻り先の URL が返りました。Edge・Brave・Vivaldi では、所有を確認できたときの動きをまだ確かめていません。対応していないブラウザでは、リダイレクト先のページをそのまま表示します。
 - **閉じた場合**：どのブラウザでも `RESULT_CANCELED` が返ります。
 
 ## 宣言している機能

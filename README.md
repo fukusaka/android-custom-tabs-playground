@@ -29,6 +29,8 @@ Android SDK（compileSdk 37）が必要です。`local.properties` に `sdk.dir`
 ./gradlew :app:installDebug
 ```
 
+ビルドせずに試すときは、[インストールページ](https://android-custom-tabs-playground.pages.dev/install/)から APK を入れられます。Auth Tab の https の戻り先を試すには、このページの APK（共有の debug 鍵で署名したもの）が必要です。詳しくは [docs/features.md](docs/features.md#auth-tab) を見てください。
+
 | 項目 | バージョン |
 |---|---|
 | Gradle | 9.8.2 |
