@@ -1,0 +1,6 @@
+# Cloudflare Pages の応答ヘッダー（このファイル自体は配信されない）
+/install/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Cache-Control: no-cache
+/install/build-info.json
+  Cache-Control: no-cache

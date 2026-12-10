@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Tabs Playground のインストール</title>
+<style>
+  body { font-family: sans-serif; margin: 24px auto; max-width: 560px; padding: 0 16px; line-height: 1.6; }
+  a.button { display: block; padding: 12px; margin: 24px 0; background: #3949AB; color: #fff;
+             text-align: center; border-radius: 8px; text-decoration: none; }
+  #qr img { width: 240px; height: 240px; image-rendering: pixelated; }
+  code { word-break: break-all; }
+  dt { font-weight: bold; }
+  dd { margin: 0 0 8px; }
+  /* スマートフォンで開いたときは QR コードを読む必要がないため隠す */
+  @media (max-width: 600px) { #qr { display: none; } }
+</style>
+</head>
+<body>
+<h1>Custom Tabs Playground</h1>
+<p><a href="https://github.com/fukusaka/android-custom-tabs-playground">android-custom-tabs-playground</a> の debug ビルドです。Auth Tab の https の戻り先が <code>/.well-known/assetlinks.json</code> と照合されるよう、共有の debug 鍵で署名しています。</p>
+
+<a class="button" href="custom-tabs-playground.apk" download>APK をダウンロード</a>
+
+<section id="qr">
+  <p>Android 端末のカメラでこの QR コードを読むと、このページを開けます。</p>
+  <img src="qr.svg" alt="このページの URL の QR コード">
+</section>
+
+<h2>ビルド</h2>
+<dl id="build"><dd>読み込み中…</dd></dl>
+
+<h2>インストールの注意</h2>
+<ul>
+  <li>ダウンロードした APK を開くと、ブラウザやファイルアプリに「不明なアプリのインストール」を許可するよう求められます。</li>
+  <li>別の鍵で署名したビルド（自分のマシンでビルドしたものなど）が入っていると、上書きインストールできません。一度アンインストールしてから入れ直してください。</li>
+</ul>
+
+<script>
+  fetch('build-info.json', { cache: 'no-store' })
+    .then((response) => response.json())
+    .then((info) => {
+      const build = document.getElementById('build');
+      build.replaceChildren();
+      for (const [label, value] of [
+        ['バージョン', info.versionName],
+        ['コミット', info.commit],
+        ['ビルド日時', info.builtAt],
+        ['署名の SHA-256', info.certificateSha256],
+      ]) {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        const code = document.createElement('code');
+        code.textContent = value;
+        dd.append(code);
+        build.append(dt, dd);
+      }
+    })
+    .catch(() => { document.getElementById('build').textContent = 'ビルド情報を読めませんでした。'; });
+</script>
+</body>
+</html>
