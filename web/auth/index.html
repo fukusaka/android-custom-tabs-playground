@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン（Auth Tab の確認用）</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; line-height: 1.6; }
+  a.button { display: block; padding: 12px; margin: 24px 0; background: #3949AB; color: #fff;
+             text-align: center; border-radius: 8px; text-decoration: none; }
+  a.button.secondary { background: #fff; color: #3949AB; border: 1px solid #3949AB; }
+  code { word-break: break-all; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>ログイン</h1>
+<p>Auth Tab の確認用のページです。実際のログインはしません。</p>
+<p>戻り先：<code id="redirect"></code></p>
+<p>state：<code id="state"></code></p>
+<!-- スクリプトから勝手に移動するとユーザー操作のない遷移として止められることがあるため、押して移動させる -->
+<div id="actions" hidden>
+  <a id="login" class="button">ログインする</a>
+  <a id="deny" class="button secondary">拒否する（error=access_denied で戻る）</a>
+  <a id="tamper" class="button secondary">state を書き換えて戻る</a>
+</div>
+<p id="error" hidden>redirect_uri が指定されていません。</p>
+<script>
+  const params = new URLSearchParams(location.search);
+  const redirect = params.get('redirect_uri');
+  const state = params.get('state');
+  // OAuth 2.0 と同じく、受け取った state をそのまま返す
+  const target = (extra) => {
+    const url = new URL(redirect);
+    for (const [key, value] of Object.entries(extra)) url.searchParams.set(key, value);
+    if (state !== null && !('state' in extra)) url.searchParams.set('state', state);
+    return url.href;
+  };
+  if (redirect) {
+    document.getElementById('redirect').textContent = redirect;
+    document.getElementById('state').textContent = state ?? '（なし）';
+    document.getElementById('login').href = target({ code: 'sample-code' });
+    document.getElementById('deny').href = target({ error: 'access_denied' });
+    document.getElementById('tamper').href = target({ code: 'sample-code', state: 'tampered' });
+    document.getElementById('actions').hidden = false;
+  } else {
+    document.getElementById('error').hidden = false;
+  }
+</script>
+</body>
+</html>
