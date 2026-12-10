@@ -8,7 +8,7 @@ import android.os.Bundle
 class AuthRedirectActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        EventLog.add("intent-filter でリダイレクトを受けた: ${intent.data}")
+        AuthTab.onIntentFilterRedirect(intent.data)
         // CLEAR_TOP で上に積まれた Custom Tab を閉じる
         startActivity(
             Intent(this, MainActivity::class.java)

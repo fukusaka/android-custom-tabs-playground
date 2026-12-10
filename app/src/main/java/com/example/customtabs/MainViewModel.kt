@@ -13,7 +13,7 @@ import androidx.lifecycle.SavedStateHandle
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
-enum class Screen { MAIN, OPTIONS, SUPPORT }
+enum class Screen { MAIN, OPTIONS, AUTH_OPTIONS, SUPPORT }
 
 // 画面回転でサービス接続と編集中の設定が失われないよう ViewModel に持たせる。
 // 「アクティビティを保持しない」やプロセス終了では ViewModel も破棄されるため、選択内容は SavedStateHandle にも残す
@@ -35,6 +35,7 @@ class MainViewModel(
 
     var url: String by saved(KEY_URL, "https://developer.chrome.com/docs/android/custom-tabs")
     var options: CustomTabOptions by saved(KEY_OPTIONS, CustomTabOptions())
+    var authOptions: AuthTabOptions by saved(KEY_AUTH_OPTIONS, AuthTabOptions())
     var screen: Screen by saved(KEY_SCREEN, Screen.MAIN)
 
     init {
@@ -62,8 +63,8 @@ class MainViewModel(
         CustomTabLauncher.launch(activity, url.toUri(), options, selectedBrowser, connector.session)
     }
 
-    fun launchAuth(launcher: ActivityResultLauncher<Intent>, redirect: AuthRedirect) {
-        AuthTab.launch(launcher, redirect, selectedBrowser)
+    fun launchAuth(activity: Context, launcher: ActivityResultLauncher<Intent>, options: AuthTabOptions) {
+        AuthTab.launch(activity, launcher, options, selectedBrowser, connector.authSession)
     }
 
     fun openDoc(activity: Context, docUrl: String) {
@@ -89,6 +90,7 @@ class MainViewModel(
         const val KEY_BROWSER = "browser"
         const val KEY_URL = "url"
         const val KEY_OPTIONS = "options"
+        const val KEY_AUTH_OPTIONS = "authOptions"
         const val KEY_SCREEN = "screen"
     }
 }

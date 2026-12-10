@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 fun MainScreen(
     viewModel: MainViewModel,
     onLaunch: (CustomTabOptions) -> Unit,
-    onLaunchAuth: (AuthRedirect) -> Unit,
+    onLaunchAuth: (AuthTabOptions) -> Unit,
     onOpenDoc: (String) -> Unit,
 ) {
     Scaffold { padding ->
@@ -106,11 +106,21 @@ fun MainScreen(
                     Text("${preset.label}で開く")
                 }
             }
+            FilledTonalButton(
+                onClick = { viewModel.screen = Screen.AUTH_OPTIONS },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Auth Tab の設定を選んで開く")
+            }
             AuthRedirect.entries.forEach { redirect ->
-                OutlinedButton(onClick = { onLaunchAuth(redirect) }, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = { onLaunchAuth(AuthTabOptions(redirect = redirect)) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
                     Text("Auth Tab で開く（${redirect.label}で戻る）")
                 }
             }
+            AuthResultCard(AuthTab.lastAttempt)
 
             HorizontalDivider()
             Text("ドキュメント", style = MaterialTheme.typography.titleSmall)

@@ -7,7 +7,5 @@ object Docs {
     const val README = "$BASE/README.md"
     const val BROWSERS = "$BASE/docs/browsers/README.md"
 
-    const val AUTH_PAGE = "https://fukusaka.github.io/android-custom-tabs-playground/auth/"
-
     fun browser(page: String) = "$BASE/docs/browsers/$page"
 }

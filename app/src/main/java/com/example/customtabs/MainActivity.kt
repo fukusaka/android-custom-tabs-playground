@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     private val authLauncher = AuthTabIntent.registerActivityResultLauncher(this) {
-        EventLog.add(AuthTab.describe(it))
+        AuthTab.onAuthResult(it)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
                     Screen.MAIN -> MainScreen(
                         viewModel = viewModel,
                         onLaunch = { viewModel.launch(this, it) },
-                        onLaunchAuth = { viewModel.launchAuth(authLauncher, it) },
+                        onLaunchAuth = { viewModel.launchAuth(this, authLauncher, it) },
                         onOpenDoc = { viewModel.openDoc(this, it) },
                     )
                     Screen.OPTIONS -> {
@@ -37,6 +37,15 @@ class MainActivity : ComponentActivity() {
                             options = viewModel.options,
                             onOptionsChange = { viewModel.options = it },
                             onLaunch = { viewModel.launch(this, viewModel.options) },
+                            onBack = { viewModel.screen = Screen.MAIN },
+                        )
+                    }
+                    Screen.AUTH_OPTIONS -> {
+                        BackHandler { viewModel.screen = Screen.MAIN }
+                        AuthOptionsScreen(
+                            options = viewModel.authOptions,
+                            onOptionsChange = { viewModel.authOptions = it },
+                            onLaunch = { viewModel.launchAuth(this, authLauncher, viewModel.authOptions) },
                             onBack = { viewModel.screen = Screen.MAIN },
                         )
                     }
@@ -50,7 +59,7 @@ class MainActivity : ComponentActivity() {
                             onTry = {
                                 when (it) {
                                     is Trial.Tab -> viewModel.launch(this, it.options)
-                                    is Trial.Auth -> viewModel.launchAuth(authLauncher, it.redirect)
+                                    is Trial.Auth -> viewModel.launchAuth(this, authLauncher, AuthTabOptions(redirect = it.redirect))
                                 }
                             },
                             onOpenDoc = { viewModel.openDoc(this, it) },

@@ -118,13 +118,13 @@ fun OptionsScreen(
 }
 
 @Composable
-private fun Section(title: String) {
+internal fun Section(title: String) {
     HorizontalDivider(Modifier.padding(top = 12.dp))
     Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 4.dp))
 }
 
 @Composable
-private inline fun <reified T> ChoiceRow(
+internal inline fun <reified T> ChoiceRow(
     label: String,
     selected: T,
     crossinline onSelect: (T) -> Unit,
@@ -144,7 +144,7 @@ private inline fun <reified T> ChoiceRow(
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = onCheckedChange)

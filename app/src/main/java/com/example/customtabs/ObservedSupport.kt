@@ -74,7 +74,7 @@ object ObservedSupport {
         Feature.EPHEMERAL to Observation(Outcome.WORKS),
         Feature.NAVIGATION_EVENT to Observation(Outcome.WORKS),
         Feature.AUTH_TAB_SCHEME to Observation(Outcome.WORKS),
-        Feature.AUTH_TAB_HTTPS to AUTH_HTTPS_UNVERIFIED,
+        Feature.AUTH_TAB_HTTPS to Observation(Outcome.WORKS, "戻り先のホストに assetlinks.json を置くと RESULT_OK が返る"),
     )
 
     private val FIREFOX = mapOf(
